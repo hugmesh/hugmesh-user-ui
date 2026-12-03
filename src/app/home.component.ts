@@ -36,6 +36,7 @@ export class HomeComponent implements OnInit {
 
   /** Every account page, with what it is for. These used to be reachable only by typing the URL. */
   readonly sections: readonly { path: string; label: string; what: string }[] = [
+    { path: 'assistant', label: 'Assistant', what: "Ask this mesh's own AI model a question." },
     { path: 'profile', label: 'Profile', what: 'Display name, screen-reader name, pronouns, timezone and visibility.' },
     { path: 'notifications', label: 'Notifications', what: 'Your in-app inbox.' },
     { path: 'notification-preferences', label: 'Notification preferences', what: 'Choose which kinds of notification you receive.' },

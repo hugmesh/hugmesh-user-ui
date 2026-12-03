@@ -1,0 +1,13 @@
+.hug-ai-chat { max-width: 52rem; }
+.row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-bottom: .75rem; }
+.log { border: 1px solid var(--hug-border, #8884); border-radius: .5rem; padding: .75rem; min-height: 12rem; max-height: 28rem; overflow-y: auto; }
+.msg { margin-bottom: .75rem; }
+.msg .who { font-weight: 600; font-size: .85rem; }
+.msg .text { margin: .15rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user .text { opacity: .92; }
+.empty { opacity: .7; margin: 0; }
+.status { min-height: 1.25rem; margin: .5rem 0; }
+.error { color: var(--hug-error, #b00020); }
+.compose { display: grid; gap: .5rem; }
+.compose textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.actions { display: flex; gap: .5rem; }

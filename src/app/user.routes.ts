@@ -10,6 +10,7 @@ import { SessionsComponent } from './sessions.component';
 import { PreferencesComponent } from './preferences.component';
 import { NotificationsComponent } from './notifications.component';
 import { NotificationPreferencesComponent } from './notification-preferences.component';
+import { AiChatComponent } from './ai-chat.component';
 
 /** Routes exposed by the User native-federation remote. The hugmesh.net
  *  host mounts these at the user role-home, so they resolve to the home guide
@@ -35,4 +36,6 @@ export const USER_ROUTES: Routes = [
   { path: 'preferences', component: PreferencesComponent },
   { path: 'notifications', component: NotificationsComponent },
   { path: 'notification-preferences', component: NotificationPreferencesComponent },
+  /* /assistant: chat with the mesh's own model server (gateway /v1 API, member floor). */
+  { path: 'assistant', component: AiChatComponent },
 ];
