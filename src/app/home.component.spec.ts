@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { HomeComponent } from './home.component';
@@ -19,7 +20,7 @@ describe('HomeComponent', () => {
     ]);
     TestBed.configureTestingModule({
       imports: [HomeComponent],
-      providers: [{ provide: UserProfileService, useValue: profiles }],
+      providers: [{ provide: UserProfileService, useValue: profiles }, provideRouter([])],
     });
   });
 
@@ -129,5 +130,27 @@ describe('HomeComponent', () => {
       expect(help).not.toBeNull();
       expect((help!.textContent ?? '').trim().length).toBeGreaterThan(0);
     });
+  });
+
+  it('links every account page from the home page, guide dismissed or not', async () => {
+    profiles.loadHomeGuide.and.returnValue(of({ guide: 'home', dismissed: false }));
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const paths = ['profile', 'cards', 'blocks', 'recommend-instance-block', 'self-silence', 'connected-apps',
+      'sessions', 'preferences', 'notifications', 'notification-preferences'];
+    for (const p of paths) expect(el.querySelector(`[data-testid="account-link-${p}"]`)).withContext(p).not.toBeNull();
+    expect(el.querySelector('[data-testid="home-account-nav"]')!.getAttribute('aria-labelledby')).toBe('home-account-heading');
+  });
+
+  it('keeps the account links when the getting-started guide is dismissed', async () => {
+    profiles.loadHomeGuide.and.returnValue(of({ guide: 'home', dismissed: true }));
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid^="account-link-"]').length).toBe(10);
   });
 });

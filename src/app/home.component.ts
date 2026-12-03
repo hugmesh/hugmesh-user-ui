@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { UserProfileService, HOME_GUIDE } from './user-profile.service';
 import { readBrandName } from './brand-name';
@@ -24,7 +25,7 @@ import { readBrandName } from './brand-name';
 @Component({
   selector: 'hug-user-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -32,6 +33,20 @@ export class HomeComponent implements OnInit {
   /** What this page calls itself: the theme's wordmark (a domain with its own look), else
    *  the name it always said. */
   readonly brand = readBrandName('hugmesh.net');
+
+  /** Every account page, with what it is for. These used to be reachable only by typing the URL. */
+  readonly sections: readonly { path: string; label: string; what: string }[] = [
+    { path: 'profile', label: 'Profile', what: 'Display name, screen-reader name, pronouns, timezone and visibility.' },
+    { path: 'notifications', label: 'Notifications', what: 'Your in-app inbox.' },
+    { path: 'notification-preferences', label: 'Notification preferences', what: 'Choose which kinds of notification you receive.' },
+    { path: 'preferences', label: 'Preferences', what: 'Your saved settings, kept across devices.' },
+    { path: 'cards', label: 'Federation cards', what: 'Publish and manage your own federation bundles.' },
+    { path: 'blocks', label: 'Blocks', what: 'Accounts you have muted or blocked on Matrix, Mastodon or internally.' },
+    { path: 'self-silence', label: 'Hide myself', what: 'Become invisible to others until a time you choose. Not a ban; you come back on your own.' },
+    { path: 'recommend-instance-block', label: 'Recommend an instance block', what: 'Flag a problem server for moderators to review.' },
+    { path: 'sessions', label: 'Active sessions', what: 'See where you are signed in and sign other devices out.' },
+    { path: 'connected-apps', label: 'Connected apps', what: 'Review and revoke external apps and device sessions (needs an external-client role).' },
+  ];
 
   private readonly profiles = inject(UserProfileService);
 
