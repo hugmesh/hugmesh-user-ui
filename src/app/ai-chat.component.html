@@ -23,6 +23,9 @@
         <div class="msg" [class.user]="m.role === 'user'" [attr.data-role]="m.role">
           <span class="who">{{ m.role === 'user' ? 'You' : 'Assistant' }}</span>
           <p class="text">{{ m.content }}</p>
+          @if (busy() && $last && m.role === 'assistant' && m.content === '') {
+            <p class="thinking" data-testid="ai-thinking">Thinking… the first words can take a while when a model has to load.</p>
+          }
         </div>
       }
       @if (messages().length === 0) { <p class="empty">No messages yet.</p> }

@@ -77,4 +77,18 @@ describe('AiChatComponent', () => {
     f.componentInstance.newChat();
     expect(f.componentInstance.messages().length).toBe(0);
   });
+
+  it('shows a thinking note while the reply is still empty, and removes it when text arrives', async () => {
+    let release: () => void = () => undefined;
+    svc.stream.and.callFake((_m, _h, onDelta) => new Promise<void>((resolve) => { release = () => { onDelta('Hi'); resolve(); }; }));
+    const f = await create();
+    f.componentInstance.draft = 'hello';
+    const sending = f.componentInstance.send();
+    f.detectChanges();
+    expect(q(f, '[data-testid="ai-thinking"]')).not.toBeNull();
+    release();
+    await sending;
+    f.detectChanges();
+    expect(q(f, '[data-testid="ai-thinking"]')).toBeNull();
+  });
 });
