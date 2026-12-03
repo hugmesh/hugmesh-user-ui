@@ -55,4 +55,16 @@
       (click)="showAgain()"
     >Show it again</button>
   </p>
+
+  <nav aria-labelledby="home-account-heading" data-testid="home-account-nav" class="account-nav">
+    <h3 id="home-account-heading">Your account</h3>
+    <ul>
+      @for (s of sections; track s.path) {
+        <li>
+          <a [routerLink]="['./', s.path]" [attr.data-testid]="'account-link-' + s.path">{{ s.label }}</a>
+          <span class="account-what"> &mdash; {{ s.what }}</span>
+        </li>
+      }
+    </ul>
+  </nav>
 </section>
