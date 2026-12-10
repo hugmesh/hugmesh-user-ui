@@ -122,12 +122,12 @@
       (ngModelChange)="set('visibility', $event)"
       aria-describedby="profile-visibility-help"
     >
-      <option value="internal">Mesh members only (signed-in members)</option>
-      <option value="public">Public (anyone on the internet)</option>
+      <option value="internal">Internal (platform only)</option>
+      <option value="public">Public</option>
     </select>
     <span id="profile-visibility-help" class="field-help" data-testid="profile-visibility-help">
-      <strong>Mesh members only</strong> shows your profile and personal card only to people signed in to this mesh;
-      <strong>Public</strong> also makes it visible to anyone on the internet and across the wider federated network.
+      <strong>Internal</strong> shows your profile only to others on this platform;
+      <strong>Public</strong> also makes it visible across the wider federated network.
     </span>
 
     <div class="toggle">
@@ -143,8 +143,8 @@
       <label for="profile-vanity">Enable my vanity subdomain</label>
     </div>
     <span id="profile-vanity-help" class="field-help" data-testid="profile-vanity-help">
-      Serve your personal card at your own address (your-name.hugmesh.net). A Public card is shown to everyone;
-      a Mesh members only card shows visitors a sign-in link and is shown to signed-in members.
+      Serve your public profile at your own subdomain (your-name.hugmesh.net).
+      Takes effect only when your visibility is Public.
     </span>
 
     <button
