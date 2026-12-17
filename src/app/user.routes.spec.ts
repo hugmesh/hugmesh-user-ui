@@ -10,7 +10,6 @@ import { SessionsComponent } from './sessions.component';
 import { PreferencesComponent } from './preferences.component';
 import { NotificationsComponent } from './notifications.component';
 import { NotificationPreferencesComponent } from './notification-preferences.component';
-import { AiChatComponent } from './ai-chat.component';
 
 /**
  * These specs lock down the federation contract: `./routes` (exposed under the
@@ -38,7 +37,6 @@ describe('USER_ROUTES (exposed ./routes federation contract)', () => {
     expect(byPath('preferences')!.component).toBe(PreferencesComponent);
     expect(byPath('notifications')!.component).toBe(NotificationsComponent);
     expect(byPath('notification-preferences')!.component).toBe(NotificationPreferencesComponent);
-    expect(byPath('assistant')!.component).toBe(AiChatComponent);
   });
 
   it('exposes exactly the user views the host expects', () => {
@@ -54,7 +52,6 @@ describe('USER_ROUTES (exposed ./routes federation contract)', () => {
       'preferences',
       'notifications',
       'notification-preferences',
-      'assistant',
     ]);
   });
 

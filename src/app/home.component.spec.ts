@@ -140,7 +140,7 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     const paths = ['profile', 'cards', 'blocks', 'recommend-instance-block', 'self-silence', 'connected-apps',
-      'sessions', 'preferences', 'notifications', 'notification-preferences', 'assistant'];
+      'sessions', 'preferences', 'notifications', 'notification-preferences'];
     for (const p of paths) expect(el.querySelector(`[data-testid="account-link-${p}"]`)).withContext(p).not.toBeNull();
     expect(el.querySelector('[data-testid="home-account-nav"]')!.getAttribute('aria-labelledby')).toBe('home-account-heading');
   });
@@ -151,6 +151,6 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid^="account-link-"]').length).toBe(11);
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid^="account-link-"]').length).toBe(10);
   });
 });
