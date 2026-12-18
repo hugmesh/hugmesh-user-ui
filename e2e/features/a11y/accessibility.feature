@@ -17,42 +17,42 @@ Feature: Self-service accessibility — skip-link, landmarks, live regions, focu
   So the self-service surface is operable without a mouse
 
   Scenario: the skip link is the first tab stop and moves focus to main
-    Given "alice" has a seeded session
-    When "alice" navigates to "/"
-    Then "alice" can tab to the skip link
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/"
+    Then "e2e-user" can tab to the skip link
     And activating the skip link moves focus to the main region
 
   Scenario: the home view is an accessibly-named landmark with a polite status region
-    Given "alice" has a seeded session
-    When "alice" navigates to "/"
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/"
     Then the "home-view" view has an accessible name
     And the "home-status" live region announces politely
 
   Scenario: the self-block view names its region and its status line
-    Given "alice" has a seeded session
-    When "alice" navigates to "/blocks"
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/blocks"
     Then the "self-block-view" view has an accessible name
     And the "self-block-status" live region announces politely
 
   Scenario: the self-block target field is programmatically described by helptext
-    Given "alice" has a seeded session
-    When "alice" navigates to "/blocks"
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/blocks"
     Then the "self-block-target" field is described by help text
 
   Scenario: tabbing flows from the self-block target field to the platform select
-    Given "alice" has a seeded session
-    When "alice" navigates to "/blocks"
-    And "alice" focuses the "self-block-target" field
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/blocks"
+    And "e2e-user" focuses the "self-block-target" field
     Then tabbing advances focus to the "self-block-platform" field
 
   Scenario: the gated connected-apps helptext is associated with the disabled control
-    Given "alice" has a seeded session
-    When "alice" navigates to "/connected-apps"
-    Then "alice" sees the "connected-apps-disabled" control disabled
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/connected-apps"
+    Then "e2e-user" sees the "connected-apps-disabled" control disabled
     And the "connected-apps-disabled" field is described by help text
 
   Scenario: the recommend-instance-block view names its region
-    Given "alice" has a seeded session
-    When "alice" navigates to "/recommend-instance-block"
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/recommend-instance-block"
     Then the "recommend-instance-block-view" view has an accessible name
     And the "recommend-status" live region announces politely

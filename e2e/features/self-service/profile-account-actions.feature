@@ -35,27 +35,27 @@ Feature: Profile editor — field persistence and avatar upload (live BFF)
 
   # ── The non-displayName fields persist across a reload ─────────────────────
   Scenario: visibility, pronouns, timezone and the vanity toggle persist across a reload
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/profile"
-    Then "alice" sees the "profile-view" view
-    When "alice" fills "profile-displayName" with "Alice E2E Fields"
-    And "alice" sets the "profile-visibility" select to "public"
-    And "alice" fills "profile-pronouns" with "they/them"
-    And "alice" fills "profile-timezone" with "Europe/London"
-    And "alice" checks the "profile-vanity" toggle
-    And "alice" saves their profile
-    Then "alice" sees the profile saved confirmation
-    When "alice" navigates to "/profile"
-    Then "alice" sees the "profile-visibility" field value "public"
-    And "alice" sees the "profile-pronouns" field value "they/them"
-    And "alice" sees the "profile-timezone" field value "Europe/London"
-    And "alice" sees the "profile-vanity" toggle checked
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees the "profile-view" view
+    When "e2e-user" fills "profile-displayName" with "Alice E2E Fields"
+    And "e2e-user" sets the "profile-visibility" select to "public"
+    And "e2e-user" fills "profile-pronouns" with "they/them"
+    And "e2e-user" fills "profile-timezone" with "Europe/London"
+    And "e2e-user" checks the "profile-vanity" toggle
+    And "e2e-user" saves their profile
+    Then "e2e-user" sees the profile saved confirmation
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees the "profile-visibility" field value "public"
+    And "e2e-user" sees the "profile-pronouns" field value "they/them"
+    And "e2e-user" sees the "profile-timezone" field value "Europe/London"
+    And "e2e-user" sees the "profile-vanity" toggle checked
 
   # ── Avatar upload replaces the local preview with the server-stored image ───
   Scenario: uploading a valid PNG avatar stores it and replaces the local preview
-    Given "bob" is logged in in their own context
-    When "bob" navigates to "/profile"
-    Then "bob" sees the "profile-view" view
-    When "bob" uploads a valid PNG avatar
-    Then "bob" sees their stored avatar image
-    And "bob" does not see the "profile-avatar-preview" element
+    Given "e2e-user-2" is logged in in their own context
+    When "e2e-user-2" navigates to "/profile"
+    Then "e2e-user-2" sees the "profile-view" view
+    When "e2e-user-2" uploads a valid PNG avatar
+    Then "e2e-user-2" sees their stored avatar image
+    And "e2e-user-2" does not see the "profile-avatar-preview" element

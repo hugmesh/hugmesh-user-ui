@@ -43,53 +43,53 @@ Feature: Profile and preference fields the persist suites skipped
 
   # ── gender: the one profile field no suite ever persisted ──────────────────
   Scenario: the gender field round-trips through the server
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/profile"
-    Then "alice" sees the "profile-view" view
-    When "alice" sets their "profile-gender" profile field to "nonbinary"
-    And "alice" saves their profile
-    Then "alice" sees the profile saved confirmation
-    When "alice" navigates to "/profile"
-    Then "alice" sees their "profile-gender" profile field "nonbinary" persisted after reload
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees the "profile-view" view
+    When "e2e-user" sets their "profile-gender" profile field to "nonbinary"
+    And "e2e-user" saves their profile
+    Then "e2e-user" sees the profile saved confirmation
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees their "profile-gender" profile field "nonbinary" persisted after reload
 
   # ── an EXPLICIT screen-reader name reaches the server ──────────────────────
   Scenario: an explicitly typed screen-reader name round-trips through the server
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/profile"
-    And "alice" sets their "profile-screenReaderName" profile field to "alice ex ee two ee"
-    And "alice" saves their profile
-    Then "alice" sees the profile saved confirmation
-    When "alice" navigates to "/profile"
-    Then "alice" sees their "profile-screenReaderName" profile field "alice ex ee two ee" persisted after reload
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/profile"
+    And "e2e-user" sets their "profile-screenReaderName" profile field to "alice ex ee two ee"
+    And "e2e-user" saves their profile
+    Then "e2e-user" sees the profile saved confirmation
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees their "profile-screenReaderName" profile field "alice ex ee two ee" persisted after reload
 
   # ── the two never-driven notification categories ───────────────────────────
   Scenario: the infra-impacting category toggles off and back on across reloads
-    Given "carol" is logged in in their own context
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "notification-preferences-view" view
-    When "carol" turns off the "infra-impacting" notification category
-    Then "carol" sees the notification preference saved confirmation
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "infra-impacting" notification category off after reload
-    When "carol" turns on the "infra-impacting" notification category
-    Then "carol" sees the notification preference saved confirmation
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "infra-impacting" notification category on after reload
+    Given "e2e-matrix-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "notification-preferences-view" view
+    When "e2e-matrix-external-client" turns off the "infra-impacting" notification category
+    Then "e2e-matrix-external-client" sees the notification preference saved confirmation
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "infra-impacting" notification category off after reload
+    When "e2e-matrix-external-client" turns on the "infra-impacting" notification category
+    Then "e2e-matrix-external-client" sees the notification preference saved confirmation
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "infra-impacting" notification category on after reload
 
   Scenario: the feature-availability category toggles off and back on across reloads
-    Given "carol" is logged in in their own context
-    When "carol" navigates to "/notification-preferences"
-    And "carol" turns off the "feature-availability" notification category
-    Then "carol" sees the notification preference saved confirmation
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "feature-availability" notification category off after reload
-    When "carol" turns on the "feature-availability" notification category
-    Then "carol" sees the notification preference saved confirmation
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "feature-availability" notification category on after reload
+    Given "e2e-matrix-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    And "e2e-matrix-external-client" turns off the "feature-availability" notification category
+    Then "e2e-matrix-external-client" sees the notification preference saved confirmation
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "feature-availability" notification category off after reload
+    When "e2e-matrix-external-client" turns on the "feature-availability" notification category
+    Then "e2e-matrix-external-client" sees the notification preference saved confirmation
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "feature-availability" notification category on after reload
 
   # ── account-restriction: the un-silenceable category's UI mirror ───────────
   Scenario: the account-restriction category renders forced on and cannot be driven
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/notification-preferences"
-    Then "alice" sees the "account-restriction" notification category forced on and locked
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/notification-preferences"
+    Then "e2e-user" sees the "account-restriction" notification category forced on and locked

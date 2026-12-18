@@ -40,34 +40,34 @@ Feature: Federation cards — real publish, draft privacy, honest public visibil
   # the BFF PUT resolves), the owner's list row, and the owner-scoped API
   # readback within a bounded poll — no fabricated state anywhere.
   Scenario: a user publishes a card through the real editor and sees it in their list (ALLOW)
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/cards"
-    Then "alice" sees the "cards-view" view
-    When "alice" slugs the card "my-first-card"
-    And "alice" writes the card section "Hello from the e2e harness — this section makes the card publishable."
-    And "alice" sets the card visibility to "internal"
-    And "alice" submits the card editor
-    Then "alice" sees the card published confirmation for "my-first-card"
-    And "alice" sees a card row for "my-first-card"
-    And the card "my-first-card" appears in "alice"'s cards list within 15 seconds
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/cards"
+    Then "e2e-user" sees the "cards-view" view
+    When "e2e-user" slugs the card "my-first-card"
+    And "e2e-user" writes the card section "Hello from the e2e harness — this section makes the card publishable."
+    And "e2e-user" sets the card visibility to "internal"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees the card published confirmation for "my-first-card"
+    And "e2e-user" sees a card row for "my-first-card"
+    And the card "my-first-card" appears in "e2e-user"'s cards list within 15 seconds
 
   Scenario: an internal (draft) card is invisible to another user on every read channel
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" publishes a card "draft-notes" with visibility "internal" via the BFF
-    Then the card "draft-notes" appears in "alice"'s cards list within 15 seconds
-    And the card "draft-notes" does not appear in "bob"'s cards list
-    And "bob" reads no versions for the card "draft-notes" via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" publishes a card "draft-notes" with visibility "internal" via the BFF
+    Then the card "draft-notes" appears in "e2e-user"'s cards list within 15 seconds
+    And the card "draft-notes" does not appear in "e2e-user-2"'s cards list
+    And "e2e-user-2" reads no versions for the card "draft-notes" via the BFF
     # federation-api answers the non-owner 404, but the user-bff cards proxy
     # has no upstream-status translation yet (untranslated
     # WebClientResponseException → default 500), so the deny may surface as
     # 500. Both are hard denies; tighten to exactly 404 once the BFF grows a
     # 404 pass-through. The load-bearing draft-privacy oracle: the draft's
     # source never reached bob, on any status.
-    When "bob" attempts to read the card "draft-notes" body via the BFF
+    When "e2e-user-2" attempts to read the card "draft-notes" body via the BFF
     Then the response status is one of 404 or 500
     And the card "draft-notes" body was not leaked in the response
-    And "alice" reads the card "draft-notes" metadata via the BFF
+    And "e2e-user" reads the card "draft-notes" metadata via the BFF
 
   # HONEST SCOPE: this proves (a) the DESIGNED admin cross-owner metadata
   # reader and (b) the signed-out fail-closed floor — NOT public-vs-internal
@@ -75,16 +75,16 @@ Feature: Federation cards — real publish, draft privacy, honest public visibil
   # this scenario would pass identically for an 'internal' card; no
   # visibility-discriminating read surface exists to assert against today.
   Scenario: a published card reaches its designed admin cross-owner reader and no one anonymous
-    Given "alice" is logged in in their own context
-    And "admin-user" is logged in in their own context
-    When "alice" publishes a card "town-square" with visibility "public" via the BFF
-    Then the card "town-square" appears in "alice"'s cards list within 15 seconds
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-user" publishes a card "town-square" with visibility "public" via the BFF
+    Then the card "town-square" appears in "e2e-user"'s cards list within 15 seconds
     # The designed cross-owner reader: an admin (own brand) resolves the REAL
     # slug to the metadata view carrying the exact contentHash the publish
     # returned (visibility-independent by design).
-    And "admin-user" reads the card "town-square" metadata via the BFF
+    And "e2e-admin" reads the card "town-square" metadata via the BFF
     # The signed-out floor: the anonymous internet gets 401 on the same REAL
     # slug — fail-closed, no anonymous card serving exists on this platform.
     When the unauthenticated client attempts to read the card "town-square" via the BFF
     Then the response status is 401
-    And "alice" reads the card "town-square" metadata via the BFF
+    And "e2e-user" reads the card "town-square" metadata via the BFF

@@ -51,34 +51,34 @@ Feature: Profile edit, preferences and notification-preferences — real persist
 
   # ── Profile edit — a REAL save that survives a reload ──────────────────────
   Scenario: a user edits their display name and it persists across a reload
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/profile"
-    Then "alice" sees the "profile-view" view
-    When "alice" sets their display name to "Alice E2E Profile"
-    And "alice" saves their profile
-    Then "alice" sees the profile saved confirmation
-    When "alice" navigates to "/profile"
-    Then "alice" sees their display name "Alice E2E Profile" persisted after reload
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees the "profile-view" view
+    When "e2e-user" sets their display name to "Alice E2E Profile"
+    And "e2e-user" saves their profile
+    Then "e2e-user" sees the profile saved confirmation
+    When "e2e-user" navigates to "/profile"
+    Then "e2e-user" sees their display name "Alice E2E Profile" persisted after reload
 
   # ── Preferences — the media.poison.default round-trip ──────────────────────
   Scenario: a user reaches their preferences and changes the AI-cloak default (ALLOW)
-    Given "bob" is logged in in their own context
-    When "bob" navigates to "/preferences"
-    Then "bob" sees the "prefs-media-poison-fieldset" element
-    When "bob" sets their default AI-cloak mode to "high"
-    Then "bob" sees the preference saved confirmation
-    When "bob" navigates to "/preferences"
-    Then "bob" sees the AI-cloak mode "high" after reload
+    Given "e2e-user-2" is logged in in their own context
+    When "e2e-user-2" navigates to "/preferences"
+    Then "e2e-user-2" sees the "prefs-media-poison-fieldset" element
+    When "e2e-user-2" sets their default AI-cloak mode to "high"
+    Then "e2e-user-2" sees the preference saved confirmation
+    When "e2e-user-2" navigates to "/preferences"
+    Then "e2e-user-2" sees the AI-cloak mode "high" after reload
 
   # ── Notification preferences — a category toggle that survives a reload ────
   Scenario: a user turns off the role-change notification category and it persists
-    Given "carol" is logged in in their own context
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "notification-preferences-view" view
-    When "carol" turns off the "role-change" notification category
-    Then "carol" sees the notification preference saved confirmation
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" sees the "role-change" notification category off after reload
+    Given "e2e-matrix-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "notification-preferences-view" view
+    When "e2e-matrix-external-client" turns off the "role-change" notification category
+    Then "e2e-matrix-external-client" sees the notification preference saved confirmation
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" sees the "role-change" notification category off after reload
 
   # ── The un-silenceable invariant: account-restriction cannot be turned off ──
   # A real write attempt against the BFF, not a UI-only assertion: the server
@@ -86,29 +86,29 @@ Feature: Profile edit, preferences and notification-preferences — real persist
   # forced-on checkbox in the UI), so this proves the guard is enforced at the
   # source of truth, not merely hidden behind a disabled control.
   Scenario: the BFF coerces an attempt to silence account-restriction back to enabled
-    Given "dave" is logged in in their own context
-    When "dave" PUTs "/bff/user/notification-preferences" with body "{\"category\":\"account-restriction\",\"enabled\":false}"
+    Given "e2e-mastodon-external-client" is logged in in their own context
+    When "e2e-mastodon-external-client" PUTs "/bff/user/notification-preferences" with body "{\"category\":\"account-restriction\",\"enabled\":false}"
     Then the response status is 200
     And the notification-preference response confirms account-restriction is forced on
 
   # ── Notifications inbox — ALLOW surface + DENY floor (honest scope: no
   #    reachable seed path for a real notification — see header) ─────────────
   Scenario: a user reaches their notification inbox (ALLOW)
-    Given "erin" is logged in in their own context
-    When "erin" navigates to "/notifications"
-    Then "erin" sees the "notifications-view" view
+    Given "e2e-matrix" is logged in in their own context
+    When "e2e-matrix" navigates to "/notifications"
+    Then "e2e-matrix" sees the "notifications-view" view
 
   Scenario: an unauthenticated visit to preferences is bounced to login (DENY floor)
-    Given "alice" has a signed-out context
-    When "alice" navigates to "/preferences"
-    Then "alice" is redirected to the login page
+    Given "e2e-user" has a signed-out context
+    When "e2e-user" navigates to "/preferences"
+    Then "e2e-user" is redirected to the login page
 
   Scenario: an unauthenticated visit to notifications is bounced to login (DENY floor)
-    Given "bob" has a signed-out context
-    When "bob" navigates to "/notifications"
-    Then "bob" is redirected to the login page
+    Given "e2e-user-2" has a signed-out context
+    When "e2e-user-2" navigates to "/notifications"
+    Then "e2e-user-2" is redirected to the login page
 
   Scenario: an unauthenticated visit to notification-preferences is bounced to login (DENY floor)
-    Given "carol" has a signed-out context
-    When "carol" navigates to "/notification-preferences"
-    Then "carol" is redirected to the login page
+    Given "e2e-matrix-external-client" has a signed-out context
+    When "e2e-matrix-external-client" navigates to "/notification-preferences"
+    Then "e2e-matrix-external-client" is redirected to the login page

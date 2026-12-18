@@ -19,27 +19,27 @@ Feature: Preferences / notification-preferences / notifications — subject-only
   So a compromised or misrouted request can never read another user's settings or inbox
 
   Scenario: each user reads only their OWN preferences via the BFF (parallel owner-scoped 200)
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" GETs "/bff/user/preferences"
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" GETs "/bff/user/preferences"
     Then the response status is 200
-    When "bob" GETs "/bff/user/preferences"
+    When "e2e-user-2" GETs "/bff/user/preferences"
     Then the response status is 200
 
   Scenario: each user reads only their OWN notification preferences via the BFF (parallel owner-scoped 200)
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" GETs "/bff/user/notification-preferences"
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" GETs "/bff/user/notification-preferences"
     Then the response status is 200
-    When "bob" GETs "/bff/user/notification-preferences"
+    When "e2e-user-2" GETs "/bff/user/notification-preferences"
     Then the response status is 200
 
   Scenario: each user reads only their OWN notification inbox via the BFF (parallel owner-scoped 200)
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" GETs "/bff/user/notifications"
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" GETs "/bff/user/notifications"
     Then the response status is 200
-    When "bob" GETs "/bff/user/notifications"
+    When "e2e-user-2" GETs "/bff/user/notifications"
     Then the response status is 200
 
   Scenario: an unauthenticated client cannot read preferences (401)

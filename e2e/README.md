@@ -107,22 +107,17 @@ export `E2E_CREDENTIALS_FILE=<generator>/.e2e-credentials`.
 There is no built-in password. If nothing resolves, the suite throws and names
 `make stack-seed`, rather than log in with a guessable default.
 
-Live seed prerequisites the features assume. `make stack-seed` seeds
-`e2e-user`, `e2e-mod`, `e2e-admin` and `e2e-superadmin`, plus Gmail-style users
-named `alice@gmail.com`, `bob@gmail.com`, `carol@gmail.com` and
-`dave@gmail.com` (`tests/stack/seed-e2e.sh` and `tests/e2e-extra-personas.sh` in
-hugmesh-generator). It does not define `erin`, `mod-user`, `admin-user` or
-`superadmin-user`. This suite types `alice`, `bob`, `carol`, `dave`, `erin`,
-`mod-user`, `admin-user` and `superadmin-user` into the login form, so make
-sure all eight exist in Casdoor before a live run.
+Live seed prerequisites the features assume. Every name this suite signs in
+as is an account hugmesh-generator's `make stack-seed` creates
+(`tests/qemu/seed-accounts.sh` and `tests/e2e-extra-personas.sh`): `e2e-user`,
+`e2e-user-2`, `e2e-matrix`, `e2e-matrix-external-client`,
+`e2e-mastodon-external-client`, `e2e-mod`, `e2e-admin` and `e2e-superadmin`.
 
-- `erin` carries the Matrix PLATFORM role (`ROLE_MATRIX`); the
+- `e2e-matrix` carries the Matrix PLATFORM role (`ROLE_MATRIX`); the
   recommend-instance-block endpoint is `hasAnyRole('MATRIX','MASTODON')`.
-- `carol` has at least one REAL connected client row (connect an external
-  client once). Otherwise the cross-user revoke scenario fails loudly instead of
-  passing against nothing.
-- `mod-user` / `admin-user` / `superadmin-user` carry the matching Casdoor
-  roles (plus the `user` floor) and share alice's brand/domain.
+- `e2e-matrix-external-client` has at least one REAL connected client row
+  (connect an external client once). Otherwise the cross-user revoke scenario
+  fails loudly instead of passing against nothing.
 - `notifications-seeded-inbox.feature`, `notifications-seeded-isolation.feature`
   and `notification-preferences-delivery.feature` need user-bff-api's
   `app.test-seed.enabled=true` (env `APP_TEST_SEED_ENABLED=true`). Its

@@ -35,28 +35,28 @@ Feature: Notifications inbox — mark-as-read and unread count (seeded fixtures)
   So the inbox is not just an empty-state screenshot
 
   Scenario: a user sees their freshly-seeded notification in the inbox (ALLOW)
-    Given "alice" is logged in in their own context
-    When "alice" seeds a notification for themselves via the test-seed endpoint
-    And "alice" navigates to "/notifications"
-    Then "alice" sees their seeded notification in the inbox
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" seeds a notification for themselves via the test-seed endpoint
+    And "e2e-user" navigates to "/notifications"
+    Then "e2e-user" sees their seeded notification in the inbox
 
   Scenario: seeding a notification increases the unread count by exactly one
-    Given "carol" is logged in in their own context
-    When "carol" navigates to "/notifications"
-    Then "carol" captures their current unread count
-    When "carol" seeds a notification for themselves via the test-seed endpoint
-    And "carol" navigates to "/notifications"
-    Then "carol" sees their seeded notification in the inbox
-    And "carol"'s unread count increased by 1
+    Given "e2e-matrix-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" navigates to "/notifications"
+    Then "e2e-matrix-external-client" captures their current unread count
+    When "e2e-matrix-external-client" seeds a notification for themselves via the test-seed endpoint
+    And "e2e-matrix-external-client" navigates to "/notifications"
+    Then "e2e-matrix-external-client" sees their seeded notification in the inbox
+    And "e2e-matrix-external-client"'s unread count increased by 1
 
   Scenario: a user marks their seeded notification as read and it persists after reload
-    Given "bob" is logged in in their own context
-    When "bob" seeds a notification for themselves via the test-seed endpoint
-    And "bob" navigates to "/notifications"
-    Then "bob" sees their seeded notification in the inbox
-    And "bob" captures their current unread count
-    When "bob" marks their seeded notification as read
-    Then "bob" sees the notification marked as read confirmation
-    And "bob"'s unread count decreased by 1
-    When "bob" navigates to "/notifications"
-    Then "bob"'s seeded notification no longer shows a mark-as-read control
+    Given "e2e-user-2" is logged in in their own context
+    When "e2e-user-2" seeds a notification for themselves via the test-seed endpoint
+    And "e2e-user-2" navigates to "/notifications"
+    Then "e2e-user-2" sees their seeded notification in the inbox
+    And "e2e-user-2" captures their current unread count
+    When "e2e-user-2" marks their seeded notification as read
+    Then "e2e-user-2" sees the notification marked as read confirmation
+    And "e2e-user-2"'s unread count decreased by 1
+    When "e2e-user-2" navigates to "/notifications"
+    Then "e2e-user-2"'s seeded notification no longer shows a mark-as-read control

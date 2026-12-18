@@ -60,27 +60,27 @@ export interface SeedUser {
 export const SEED_USERS: SeedUser[] = [
   // ── Plain users — the self-service floor. Casdoor always grants 'user'; the
   //    user-bff-api gates every surface on hasRole('USER') and scopes the read
-  //    to the subject. `alice` and `bob` are two DISTINCT owners — the
+  //    to the subject. `e2e-user` and `e2e-user-2` are two DISTINCT owners — the
   //    cross-user isolation specs assert each is DENIED on the other's resource.
-  { username: 'alice', passwordEnv: 'E2E_ALICE_PASSWORD', provider: 'google',  roles: ['user'], kind: 'user' },
-  { username: 'bob',   passwordEnv: 'E2E_BOB_PASSWORD',   provider: 'discord', roles: ['user'], kind: 'user' },
+  { username: 'e2e-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google',  roles: ['user'], kind: 'user' },
+  { username: 'e2e-user-2',   passwordEnv: 'E2E_USER_2_PASSWORD',   provider: 'discord', roles: ['user'], kind: 'user' },
 
   // ── Homeserver-platform user — carries the Matrix PLATFORM access role
   //    ('matrix' ⇐ ROLE_MATRIX). The recommend-instance-block endpoint is gated
   //    hasAnyRole('MATRIX','MASTODON') server-side (BlockController), so only a
-  //    platform participant may start the USER→MOD→ADMIN chain — `erin` drives
+  //    platform participant may start the USER→MOD→ADMIN chain — `e2e-matrix` drives
   //    that ALLOW half.
-  { username: 'erin', passwordEnv: 'E2E_ERIN_PASSWORD', provider: 'google', roles: ['user', 'matrix'], kind: 'platform-user' },
+  { username: 'e2e-matrix', passwordEnv: 'E2E_MATRIX_PASSWORD', provider: 'google', roles: ['user', 'matrix'], kind: 'platform-user' },
 
   // ── External-client user — additionally carries a Matrix external-client role,
   //    so the connected-apps surface is ENABLED for them (the ALLOW half of the
-  //    connected-apps disabled+helptext gate). `carol` exercises the granted
+  //    connected-apps disabled+helptext gate). `e2e-matrix-external-client` exercises the granted
   //    branch of ConnectedAppsComponent.
-  { username: 'carol', passwordEnv: 'E2E_CAROL_PASSWORD', provider: 'google', roles: ['user', 'matrix_external_client'], kind: 'external-client' },
+  { username: 'e2e-matrix-external-client', passwordEnv: 'E2E_MATRIX_EXTERNAL_CLIENT_PASSWORD', provider: 'google', roles: ['user', 'matrix_external_client'], kind: 'external-client' },
 
   // ── A mastodon external-client user — the OTHER external-client branch, so the
   //    disabled+helptext gate is proven against BOTH external-client markers.
-  { username: 'dave', passwordEnv: 'E2E_DAVE_PASSWORD', provider: 'discord', roles: ['user', 'mastodon_external_client'], kind: 'external-client' },
+  { username: 'e2e-mastodon-external-client', passwordEnv: 'E2E_MASTODON_EXTERNAL_CLIENT_PASSWORD', provider: 'discord', roles: ['user', 'mastodon_external_client'], kind: 'external-client' },
 
   // ── ELEVATED roles — the P4 owner==subject completion. On the SELF-SERVICE
   //    surface an elevated role changes NOTHING for strictly-personal resources:
@@ -89,9 +89,9 @@ export const SEED_USERS: SeedUser[] = [
   //    admin addressing another user's real resource id gets the SAME 404 a
   //    plain user gets. These personas prove that (each also carries 'user' —
   //    Casdoor always grants the floor role, and the host role-home requires it).
-  { username: 'mod-user',        passwordEnv: 'E2E_MOD_PASSWORD',        provider: 'discord', roles: ['user', 'mod'],                 kind: 'mod' },
-  { username: 'admin-user',      passwordEnv: 'E2E_ADMIN_PASSWORD',      provider: 'google',  roles: ['user', 'admin'],               kind: 'admin' },
-  { username: 'superadmin-user', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google',  roles: ['user', 'admin', 'superadmin'], kind: 'superadmin' },
+  { username: 'e2e-mod',        passwordEnv: 'E2E_MOD_PASSWORD',        provider: 'discord', roles: ['user', 'mod'],                 kind: 'mod' },
+  { username: 'e2e-admin',      passwordEnv: 'E2E_ADMIN_PASSWORD',      provider: 'google',  roles: ['user', 'admin'],               kind: 'admin' },
+  { username: 'e2e-superadmin', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google',  roles: ['user', 'admin', 'superadmin'], kind: 'superadmin' },
 ];
 
 /**

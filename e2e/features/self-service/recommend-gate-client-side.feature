@@ -45,35 +45,35 @@ Feature: Recommend-instance-block gate — the UI mirrors the platform-role rule
 
   # ── GATED branch: a plain user ─────────────────────────────────────────────
   Scenario: a plain user sees the gate explanation and a disabled submit
-    Given "alice" has a seeded session
-    When "alice" navigates to "/recommend-instance-block"
-    Then "alice" sees the "recommend-instance-block-view" view
-    And "alice" sees the "recommend-gate-notice" element
-    And "alice" sees the "recommend-submit" control disabled
-    And "alice" sees help text "recommend-gate-help"
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/recommend-instance-block"
+    Then "e2e-user" sees the "recommend-instance-block-view" view
+    And "e2e-user" sees the "recommend-gate-notice" element
+    And "e2e-user" sees the "recommend-submit" control disabled
+    And "e2e-user" sees help text "recommend-gate-help"
 
   # Asserted precisely: the generic a11y step only proves the FIRST referenced id
   # resolves, and the submit button always carries recommend-submit-help first —
   # so it would pass even if the gate helptext were never associated. This
   # asserts the gate id specifically, and that it resolves to a real element.
   Scenario: the gated submit control is associated with the gate helptext specifically
-    Given "alice" has a seeded session
-    When "alice" navigates to "/recommend-instance-block"
-    Then "alice" sees the "recommend-submit" control described by the "recommend-gate-help" helptext
-    And "alice" sees the "recommend-instance" control described by the "recommend-gate-help" helptext
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/recommend-instance-block"
+    Then "e2e-user" sees the "recommend-submit" control described by the "recommend-gate-help" helptext
+    And "e2e-user" sees the "recommend-instance" control described by the "recommend-gate-help" helptext
 
   Scenario: a gated submit sends nothing and shows no confirmation
-    Given "alice" has a seeded session
-    When "alice" navigates to "/recommend-instance-block"
-    And "alice" fills "recommend-instance" with "bad.example.org"
-    And "alice" clicks the "recommend-submit" control
-    Then "alice" sees no recommendation confirmation
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/recommend-instance-block"
+    And "e2e-user" fills "recommend-instance" with "bad.example.org"
+    And "e2e-user" clicks the "recommend-submit" control
+    Then "e2e-user" sees no recommendation confirmation
 
   # ── UNGATED branch: a platform-role holder ─────────────────────────────────
   Scenario: a platform-role holder sees no gate and a usable submit
-    Given "erin" has a seeded session
-    When "erin" navigates to "/recommend-instance-block"
-    Then "erin" sees the "recommend-instance-block-view" view
-    And "erin" does not see the "recommend-gate-notice" element
-    And "erin" does not see the "recommend-gate-help" element
-    And "erin" sees the "recommend-submit" control enabled
+    Given "e2e-matrix" has a seeded session
+    When "e2e-matrix" navigates to "/recommend-instance-block"
+    Then "e2e-matrix" sees the "recommend-instance-block-view" view
+    And "e2e-matrix" does not see the "recommend-gate-notice" element
+    And "e2e-matrix" does not see the "recommend-gate-help" element
+    And "e2e-matrix" sees the "recommend-submit" control enabled

@@ -35,27 +35,27 @@ Feature: Active login sessions — render, own cross-device revoke, and cross-us
 
   # ── Render: the surface lists my sessions and marks THIS device ────────────
   Scenario: a user reaches their active sessions and sees the this-device marker (ALLOW)
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/sessions"
-    Then "alice" sees the "sessions-view" view
-    And "alice" sees a row for "This device"
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/sessions"
+    Then "e2e-user" sees the "sessions-view" view
+    And "e2e-user" sees a row for "This device"
 
   # ── Cross-device kill: revoke device B from device A and B is signed out ───
   Scenario: revoking another of my own devices signs that device out end-to-end
-    Given "alice" is logged in on device "A"
-    And "alice" is logged in on device "B"
-    When "alice" on device "B" captures their current session id
-    And "alice" on device "A" navigates to "/sessions"
-    Then "alice" on device "A" sees at least 2 session rows
-    And "alice" on device "A" sees the this-device marker
-    When "alice" on device "A" revokes device "B" via the sessions UI
-    Then "alice" on device "B" can no longer make an authenticated call
+    Given "e2e-user" is logged in on device "A"
+    And "e2e-user" is logged in on device "B"
+    When "e2e-user" on device "B" captures their current session id
+    And "e2e-user" on device "A" navigates to "/sessions"
+    Then "e2e-user" on device "A" sees at least 2 session rows
+    And "e2e-user" on device "A" sees the this-device marker
+    When "e2e-user" on device "A" revokes device "B" via the sessions UI
+    Then "e2e-user" on device "B" can no longer make an authenticated call
 
   # ── Cross-user DENY: a plain user cannot revoke another user's session ─────
   Scenario: a plain user is denied revoking another user's login session and the victim still holds it
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" captures their current login session id
-    And "bob" attempts to revoke "alice"'s login session via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" captures their current login session id
+    And "e2e-user-2" attempts to revoke "e2e-user"'s login session via the BFF
     Then the response status is 404
-    And "alice" still lists their login session
+    And "e2e-user" still lists their login session

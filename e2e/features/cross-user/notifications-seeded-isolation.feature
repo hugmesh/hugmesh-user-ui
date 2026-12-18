@@ -20,15 +20,15 @@ Feature: Notifications inbox — cross-user isolation over a real seeded row
   So another user's notification can never be read or marked read by anyone but its owner
 
   Scenario: a user's inbox never contains another user's seeded notification
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" seeds a notification for themselves via the test-seed endpoint
-    Then "bob"'s inbox does not contain "alice"'s seeded notification
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" seeds a notification for themselves via the test-seed endpoint
+    Then "e2e-user-2"'s inbox does not contain "e2e-user"'s seeded notification
 
   Scenario: a user cannot mark another user's seeded notification as read (DENY), and it stays unread for its owner (ALLOW re-read)
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" seeds a notification for themselves via the test-seed endpoint
-    When "bob" attempts to mark "alice"'s seeded notification as read via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" seeds a notification for themselves via the test-seed endpoint
+    When "e2e-user-2" attempts to mark "e2e-user"'s seeded notification as read via the BFF
     Then the response status is 404
-    And "alice"'s seeded notification is still unread
+    And "e2e-user"'s seeded notification is still unread
