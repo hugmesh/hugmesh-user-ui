@@ -28,31 +28,31 @@ Feature: Home getting-started guide dismissal — persists and propagates across
 
   # ── Dismiss → persists across reload → show again → persists across reload ──
   Scenario: dismissing the guide persists across a reload and can be reopened
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/"
-    Then "alice" sees the "home-guide" element
-    When "alice" clicks the "home-dismiss" control
-    Then "alice" sees the "home-dismissed-note" element
-    And "alice" does not see the "home-guide" element
-    When "alice" navigates to "/"
-    Then "alice" sees the "home-dismissed-note" element
-    And "alice" does not see the "home-guide" element
-    When "alice" clicks the "home-show-again" control
-    Then "alice" sees the "home-guide" element
-    When "alice" navigates to "/"
-    Then "alice" sees the "home-guide" element
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/"
+    Then "e2e-user" sees the "home-guide" element
+    When "e2e-user" clicks the "home-dismiss" control
+    Then "e2e-user" sees the "home-dismissed-note" element
+    And "e2e-user" does not see the "home-guide" element
+    When "e2e-user" navigates to "/"
+    Then "e2e-user" sees the "home-dismissed-note" element
+    And "e2e-user" does not see the "home-guide" element
+    When "e2e-user" clicks the "home-show-again" control
+    Then "e2e-user" sees the "home-guide" element
+    When "e2e-user" navigates to "/"
+    Then "e2e-user" sees the "home-guide" element
 
   # ── Cross-device: a dismissal on one device is visible on another ──────────
   Scenario: a dismissal made on one device shows dismissed on another device
-    Given "bob" is logged in on device "A"
-    And "bob" is logged in on device "B"
-    When "bob" on device "A" navigates to "/"
-    Then "bob" on device "A" sees the "home-guide" element
-    When "bob" on device "A" clicks the "home-dismiss" control
-    Then "bob" on device "A" sees the "home-dismissed-note" element
-    When "bob" on device "B" navigates to "/"
-    Then "bob" on device "B" sees the "home-dismissed-note" element
-    And "bob" on device "B" does not see the "home-guide" element
+    Given "e2e-user-2" is logged in on device "A"
+    And "e2e-user-2" is logged in on device "B"
+    When "e2e-user-2" on device "A" navigates to "/"
+    Then "e2e-user-2" on device "A" sees the "home-guide" element
+    When "e2e-user-2" on device "A" clicks the "home-dismiss" control
+    Then "e2e-user-2" on device "A" sees the "home-dismissed-note" element
+    When "e2e-user-2" on device "B" navigates to "/"
+    Then "e2e-user-2" on device "B" sees the "home-dismissed-note" element
+    And "e2e-user-2" on device "B" does not see the "home-guide" element
     # Restore across devices so the stack is left clean.
-    When "bob" on device "B" clicks the "home-show-again" control
-    Then "bob" on device "B" sees the "home-guide" element
+    When "e2e-user-2" on device "B" clicks the "home-show-again" control
+    Then "e2e-user-2" on device "B" sees the "home-guide" element

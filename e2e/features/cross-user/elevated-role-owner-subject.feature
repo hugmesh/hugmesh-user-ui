@@ -24,76 +24,76 @@ Feature: Elevated roles are bound by owner==subject on personal resources
   So a mod, admin or superadmin cannot touch another user's personal data
 
   Scenario: a mod cannot delete another user's REAL self-block (404, owner untouched)
-    Given "alice" is logged in in their own context
-    And "mod-user" is logged in in their own context
-    When "alice" creates a self-block for "@stalker:bad.example.org" via the BFF
-    Then the self-block for "@stalker:bad.example.org" appears in "alice"'s list within 15 seconds
-    When "mod-user" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-mod" is logged in in their own context
+    When "e2e-user" creates a self-block for "@stalker:bad.example.org" via the BFF
+    Then the self-block for "@stalker:bad.example.org" appears in "e2e-user"'s list within 15 seconds
+    When "e2e-mod" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
     Then the response status is 404
-    And "alice" still lists the self-block for "@stalker:bad.example.org"
-    And "mod-user"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
+    And "e2e-user" still lists the self-block for "@stalker:bad.example.org"
+    And "e2e-mod"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
 
   Scenario: an admin cannot delete another user's REAL self-block (404, owner untouched)
-    Given "alice" is logged in in their own context
-    And "admin-user" is logged in in their own context
-    When "alice" creates a self-block for "@stalker:bad.example.org" via the BFF
-    Then the self-block for "@stalker:bad.example.org" appears in "alice"'s list within 15 seconds
-    When "admin-user" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-user" creates a self-block for "@stalker:bad.example.org" via the BFF
+    Then the self-block for "@stalker:bad.example.org" appears in "e2e-user"'s list within 15 seconds
+    When "e2e-admin" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
     Then the response status is 404
-    And "alice" still lists the self-block for "@stalker:bad.example.org"
-    And "admin-user"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
+    And "e2e-user" still lists the self-block for "@stalker:bad.example.org"
+    And "e2e-admin"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
 
   Scenario: a superadmin cannot delete another user's REAL self-block (404, owner untouched)
-    Given "alice" is logged in in their own context
-    And "superadmin-user" is logged in in their own context
-    When "alice" creates a self-block for "@stalker:bad.example.org" via the BFF
-    Then the self-block for "@stalker:bad.example.org" appears in "alice"'s list within 15 seconds
-    When "superadmin-user" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-superadmin" is logged in in their own context
+    When "e2e-user" creates a self-block for "@stalker:bad.example.org" via the BFF
+    Then the self-block for "@stalker:bad.example.org" appears in "e2e-user"'s list within 15 seconds
+    When "e2e-superadmin" attempts to delete the self-block for "@stalker:bad.example.org" via the BFF
     Then the response status is 404
-    And "alice" still lists the self-block for "@stalker:bad.example.org"
-    And "superadmin-user"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
+    And "e2e-user" still lists the self-block for "@stalker:bad.example.org"
+    And "e2e-superadmin"'s self-block list does not contain the self-block for "@stalker:bad.example.org"
 
   # The ALLOW half that makes the DENYs meaningful: the elevated persona is a
   # perfectly normal self-service user over their OWN rows — the 404 above is
   # owner-scoping, not a role block.
   Scenario: an admin still manages their OWN self-blocks like any user (ALLOW)
-    Given "admin-user" is logged in in their own context
-    When "admin-user" creates a self-block for "@noise:loud.example.org" via the BFF
-    Then the self-block for "@noise:loud.example.org" appears in "admin-user"'s list within 15 seconds
-    When "admin-user" deletes their own self-block for "@noise:loud.example.org" via the BFF
-    Then "admin-user" no longer lists the self-block for "@noise:loud.example.org"
+    Given "e2e-admin" is logged in in their own context
+    When "e2e-admin" creates a self-block for "@noise:loud.example.org" via the BFF
+    Then the self-block for "@noise:loud.example.org" appears in "e2e-admin"'s list within 15 seconds
+    When "e2e-admin" deletes their own self-block for "@noise:loud.example.org" via the BFF
+    Then "e2e-admin" no longer lists the self-block for "@noise:loud.example.org"
 
   # Login sessions: the attacked id is REAL (minted by alice's own login in this
   # scenario); a foreign id answers a GENERIC 404 (anti-enumeration) even to an
   # admin, and alice's session row survives.
   Scenario: an admin cannot revoke another user's REAL login session (404, owner untouched)
-    Given "alice" is logged in in their own context
-    And "admin-user" is logged in in their own context
-    And "alice" captures their current login session id
-    When "admin-user" attempts to revoke "alice"'s login session via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    And "e2e-user" captures their current login session id
+    When "e2e-admin" attempts to revoke "e2e-user"'s login session via the BFF
     Then the response status is 404
-    And "alice" still lists their login session
+    And "e2e-user" still lists their login session
 
   Scenario: a superadmin cannot revoke another user's REAL login session (404, owner untouched)
-    Given "alice" is logged in in their own context
-    And "superadmin-user" is logged in in their own context
-    And "alice" captures their current login session id
-    When "superadmin-user" attempts to revoke "alice"'s login session via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-superadmin" is logged in in their own context
+    And "e2e-user" captures their current login session id
+    When "e2e-superadmin" attempts to revoke "e2e-user"'s login session via the BFF
     Then the response status is 404
-    And "alice" still lists their login session
+    And "e2e-user" still lists their login session
 
   # Self-silence is subject-only for elevated roles too: an admin's cancel acts
   # on the ADMIN's own (absent) silence — the BFF answers 404 ("no active
   # self-silence to cancel"), because there is nothing of the admin's to cancel
   # and no channel by which the cancel could address alice's row.
   Scenario: an admin's self-silence controls act only on themselves (subject-only channel)
-    Given "alice" is logged in in their own context
-    And "admin-user" is logged in in their own context
-    When "alice" activates a self-silence ending in 10 minutes via the BFF
-    Then "alice" has an active self-silence
-    And "admin-user" has no active self-silence
-    When "admin-user" attempts to cancel their own self-silence via the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-user" activates a self-silence ending in 10 minutes via the BFF
+    Then "e2e-user" has an active self-silence
+    And "e2e-admin" has no active self-silence
+    When "e2e-admin" attempts to cancel their own self-silence via the BFF
     Then the response status is 404
-    And "alice" has an active self-silence
-    When "alice" cancels their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    And "e2e-user" has an active self-silence
+    When "e2e-user" cancels their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence

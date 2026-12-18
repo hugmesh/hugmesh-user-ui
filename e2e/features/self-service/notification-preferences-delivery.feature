@@ -36,29 +36,29 @@ Feature: Notification-preference delivery — muting suppresses, forced-on canno
 
   # ── Muting a category actually suppresses its delivery ─────────────────────
   Scenario: turning off a category stops a notification in that category from being delivered
-    Given "dave" is logged in in their own context
-    When "dave" navigates to "/notification-preferences"
-    Then "dave" sees the "notification-preferences-view" view
-    When "dave" turns off the "feature-availability" notification category
-    Then "dave" sees the notification preference saved confirmation
-    When "dave" seeds a "feature-availability" notification for themselves via the test-seed endpoint
-    Then "dave"'s last seeded notification was suppressed
-    When "dave" navigates to "/notifications"
-    Then "dave" sees the "notifications-view" view
-    And "dave"'s inbox does not contain their last seeded notification
+    Given "e2e-mastodon-external-client" is logged in in their own context
+    When "e2e-mastodon-external-client" navigates to "/notification-preferences"
+    Then "e2e-mastodon-external-client" sees the "notification-preferences-view" view
+    When "e2e-mastodon-external-client" turns off the "feature-availability" notification category
+    Then "e2e-mastodon-external-client" sees the notification preference saved confirmation
+    When "e2e-mastodon-external-client" seeds a "feature-availability" notification for themselves via the test-seed endpoint
+    Then "e2e-mastodon-external-client"'s last seeded notification was suppressed
+    When "e2e-mastodon-external-client" navigates to "/notifications"
+    Then "e2e-mastodon-external-client" sees the "notifications-view" view
+    And "e2e-mastodon-external-client"'s inbox does not contain their last seeded notification
     # Restore the toggle so a persistent stack is left as it was found.
-    When "dave" navigates to "/notification-preferences"
-    And "dave" turns on the "feature-availability" notification category
-    Then "dave" sees the notification preference saved confirmation
+    When "e2e-mastodon-external-client" navigates to "/notification-preferences"
+    And "e2e-mastodon-external-client" turns on the "feature-availability" notification category
+    Then "e2e-mastodon-external-client" sees the notification preference saved confirmation
 
   # ── The forced-on category is delivered despite an attempted opt-out ───────
   Scenario: account-restriction is still delivered after an attempt to silence it
-    Given "erin" is logged in in their own context
-    When "erin" PUTs "/bff/user/notification-preferences" with body "{\"category\":\"account-restriction\",\"enabled\":false}"
+    Given "e2e-matrix" is logged in in their own context
+    When "e2e-matrix" PUTs "/bff/user/notification-preferences" with body "{\"category\":\"account-restriction\",\"enabled\":false}"
     Then the response status is 200
     And the notification-preference response confirms account-restriction is forced on
-    When "erin" seeds a "account-restriction" notification for themselves via the test-seed endpoint
-    Then "erin"'s last seeded notification was delivered
-    When "erin" navigates to "/notifications"
-    Then "erin" sees the "notifications-view" view
-    And "erin" sees their seeded notification in the inbox
+    When "e2e-matrix" seeds a "account-restriction" notification for themselves via the test-seed endpoint
+    Then "e2e-matrix"'s last seeded notification was delivered
+    When "e2e-matrix" navigates to "/notifications"
+    Then "e2e-matrix" sees the "notifications-view" view
+    And "e2e-matrix" sees their seeded notification in the inbox

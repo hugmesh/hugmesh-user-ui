@@ -43,74 +43,74 @@ Feature: Federation cards — edit with prefill and delete through the UI
   So editing never silently loses a section and deleting really removes the card
 
   Background:
-    Given "alice" is logged in in their own context
-    When "alice" navigates to "/cards"
-    Then "alice" sees the "cards-view" view
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" navigates to "/cards"
+    Then "e2e-user" sees the "cards-view" view
 
   # ── Edit: the codec round-trip restores EXACTLY what was published ─────────
   Scenario: reopening a published card restores every section and the scoped CSS
-    When "alice" slugs the card "edit-roundtrip"
-    And "alice" titles card section 0 of "edit-roundtrip" as "First"
-    And "alice" writes card section 0 of "edit-roundtrip" as "section zero body"
-    And "alice" adds another card section
-    And "alice" writes card section 1 of "edit-roundtrip" as "section one body"
-    And "alice" writes the card CSS for "edit-roundtrip" as ".card-root h1 { color: rebeccapurple; }"
-    And "alice" sets the card visibility to "internal"
-    And "alice" submits the card editor
-    Then "alice" sees the card published confirmation for "edit-roundtrip"
-    And "alice" sees a card row for "edit-roundtrip"
-    When "alice" clicks edit on the card row for "edit-roundtrip"
-    Then "alice" sees card section 0 of "edit-roundtrip" titled with the published title
-    And "alice" sees card section 0 of "edit-roundtrip" prefilled with the published text
-    And "alice" sees card section 1 of "edit-roundtrip" prefilled with the published text
-    And "alice" sees the card CSS for "edit-roundtrip" prefilled with the published style
-    When "alice" clicks delete on the card row for "edit-roundtrip"
-    Then "alice" no longer has the card "edit-roundtrip" on the server
+    When "e2e-user" slugs the card "edit-roundtrip"
+    And "e2e-user" titles card section 0 of "edit-roundtrip" as "First"
+    And "e2e-user" writes card section 0 of "edit-roundtrip" as "section zero body"
+    And "e2e-user" adds another card section
+    And "e2e-user" writes card section 1 of "edit-roundtrip" as "section one body"
+    And "e2e-user" writes the card CSS for "edit-roundtrip" as ".card-root h1 { color: rebeccapurple; }"
+    And "e2e-user" sets the card visibility to "internal"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees the card published confirmation for "edit-roundtrip"
+    And "e2e-user" sees a card row for "edit-roundtrip"
+    When "e2e-user" clicks edit on the card row for "edit-roundtrip"
+    Then "e2e-user" sees card section 0 of "edit-roundtrip" titled with the published title
+    And "e2e-user" sees card section 0 of "edit-roundtrip" prefilled with the published text
+    And "e2e-user" sees card section 1 of "edit-roundtrip" prefilled with the published text
+    And "e2e-user" sees the card CSS for "edit-roundtrip" prefilled with the published style
+    When "e2e-user" clicks delete on the card row for "edit-roundtrip"
+    Then "e2e-user" no longer has the card "edit-roundtrip" on the server
 
   # ── Republish from the editor mints a new version ──────────────────────────
   Scenario: editing and republishing a card bumps its version
-    When "alice" slugs the card "edit-version"
-    And "alice" writes card section 0 of "edit-version" as "first publish body"
-    And "alice" sets the card visibility to "internal"
-    And "alice" submits the card editor
-    Then "alice" sees the card published confirmation for "edit-version"
-    And "alice" sees a card row for "edit-version"
-    And "alice" captures the version of the card "edit-version"
-    When "alice" clicks edit on the card row for "edit-version"
-    Then "alice" sees card section 0 of "edit-version" prefilled with the published text
-    When "alice" writes card section 0 of "edit-version" as "second publish body"
-    And "alice" submits the card editor
-    Then "alice" sees the card published confirmation for "edit-version"
-    And "alice" sees the version of the card "edit-version" changed
-    When "alice" clicks delete on the card row for "edit-version"
-    Then "alice" no longer has the card "edit-version" on the server
+    When "e2e-user" slugs the card "edit-version"
+    And "e2e-user" writes card section 0 of "edit-version" as "first publish body"
+    And "e2e-user" sets the card visibility to "internal"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees the card published confirmation for "edit-version"
+    And "e2e-user" sees a card row for "edit-version"
+    And "e2e-user" captures the version of the card "edit-version"
+    When "e2e-user" clicks edit on the card row for "edit-version"
+    Then "e2e-user" sees card section 0 of "edit-version" prefilled with the published text
+    When "e2e-user" writes card section 0 of "edit-version" as "second publish body"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees the card published confirmation for "edit-version"
+    And "e2e-user" sees the version of the card "edit-version" changed
+    When "e2e-user" clicks delete on the card row for "edit-version"
+    Then "e2e-user" no longer has the card "edit-version" on the server
 
   # ── Delete: gone from the server AND the editor cleared ────────────────────
   Scenario: deleting the card currently loaded in the editor clears the form and removes it
-    When "alice" slugs the card "delete-loaded"
-    And "alice" writes card section 0 of "delete-loaded" as "body to be deleted"
-    And "alice" sets the card visibility to "internal"
-    And "alice" submits the card editor
-    Then "alice" sees the card published confirmation for "delete-loaded"
-    And "alice" sees a card row for "delete-loaded"
-    When "alice" clicks edit on the card row for "delete-loaded"
-    Then "alice" sees card section 0 of "delete-loaded" prefilled with the published text
-    When "alice" clicks delete on the card row for "delete-loaded"
-    Then "alice" sees the card deleted confirmation for "delete-loaded"
-    And "alice" sees the card editor cleared
-    And "alice" sees no card row for "delete-loaded"
-    And "alice" no longer has the card "delete-loaded" on the server
+    When "e2e-user" slugs the card "delete-loaded"
+    And "e2e-user" writes card section 0 of "delete-loaded" as "body to be deleted"
+    And "e2e-user" sets the card visibility to "internal"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees the card published confirmation for "delete-loaded"
+    And "e2e-user" sees a card row for "delete-loaded"
+    When "e2e-user" clicks edit on the card row for "delete-loaded"
+    Then "e2e-user" sees card section 0 of "delete-loaded" prefilled with the published text
+    When "e2e-user" clicks delete on the card row for "delete-loaded"
+    Then "e2e-user" sees the card deleted confirmation for "delete-loaded"
+    And "e2e-user" sees the card editor cleared
+    And "e2e-user" sees no card row for "delete-loaded"
+    And "e2e-user" no longer has the card "delete-loaded" on the server
 
   # ── The delete survives a reload (not just an in-memory list refresh) ──────
   Scenario: a deleted card is still gone after a full reload
-    When "alice" slugs the card "delete-durable"
-    And "alice" writes card section 0 of "delete-durable" as "body that must not survive"
-    And "alice" sets the card visibility to "internal"
-    And "alice" submits the card editor
-    Then "alice" sees a card row for "delete-durable"
-    When "alice" clicks delete on the card row for "delete-durable"
-    Then "alice" sees the card deleted confirmation for "delete-durable"
-    When "alice" navigates to "/cards"
-    Then "alice" sees the "cards-view" view
-    And "alice" sees no card row for "delete-durable"
-    And "alice" no longer has the card "delete-durable" on the server
+    When "e2e-user" slugs the card "delete-durable"
+    And "e2e-user" writes card section 0 of "delete-durable" as "body that must not survive"
+    And "e2e-user" sets the card visibility to "internal"
+    And "e2e-user" submits the card editor
+    Then "e2e-user" sees a card row for "delete-durable"
+    When "e2e-user" clicks delete on the card row for "delete-durable"
+    Then "e2e-user" sees the card deleted confirmation for "delete-durable"
+    When "e2e-user" navigates to "/cards"
+    Then "e2e-user" sees the "cards-view" view
+    And "e2e-user" sees no card row for "delete-durable"
+    And "e2e-user" no longer has the card "delete-durable" on the server

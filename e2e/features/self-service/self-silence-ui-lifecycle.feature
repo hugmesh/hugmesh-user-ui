@@ -52,68 +52,68 @@ Feature: Self-silence through the real form — activate, readback, gate, cancel
   # "attempts to cancel" step 204s if something was active and 404s if nothing
   # was — either way the assertion that follows is the real gate.
   Background:
-    Given "alice" is logged in in their own context
-    When "alice" attempts to cancel their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" attempts to cancel their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence
 
   # ── Activate through the form; the SERVER confirms it stuck ────────────────
   Scenario: activating a self-silence through the form hides the user and shows the wake time
-    When "alice" navigates to "/self-silence"
-    Then "alice" sees the "self-silence-view" view
-    When "alice" sets the self-silence end time to 60 minutes from now
-    And "alice" gives the self-silence reason "e2e form lifecycle"
-    And "alice" submits the self-silence form
-    Then "alice" sees the self-silence activated confirmation
-    And "alice" has an active self-silence
-    And "alice" sees the "self-silence-active" element
-    And "alice" sees the self-silence wake time readback
-    When "alice" cancels their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    When "e2e-user" navigates to "/self-silence"
+    Then "e2e-user" sees the "self-silence-view" view
+    When "e2e-user" sets the self-silence end time to 60 minutes from now
+    And "e2e-user" gives the self-silence reason "e2e form lifecycle"
+    And "e2e-user" submits the self-silence form
+    Then "e2e-user" sees the self-silence activated confirmation
+    And "e2e-user" has an active self-silence
+    And "e2e-user" sees the "self-silence-active" element
+    And "e2e-user" sees the self-silence wake time readback
+    When "e2e-user" cancels their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence
 
   # ── The disable+explain gate while already hidden ──────────────────────────
   Scenario: while hidden the activate control is gated and explains why
-    When "alice" navigates to "/self-silence"
-    And "alice" sets the self-silence end time to 90 minutes from now
-    And "alice" submits the self-silence form
-    Then "alice" has an active self-silence
-    And "alice" sees the "self-silence-activate" control disabled
-    And "alice" sees help text "self-silence-already"
-    And "alice" sees the "self-silence-cancel" control enabled
-    When "alice" cancels their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    When "e2e-user" navigates to "/self-silence"
+    And "e2e-user" sets the self-silence end time to 90 minutes from now
+    And "e2e-user" submits the self-silence form
+    Then "e2e-user" has an active self-silence
+    And "e2e-user" sees the "self-silence-activate" control disabled
+    And "e2e-user" sees help text "self-silence-already"
+    And "e2e-user" sees the "self-silence-cancel" control enabled
+    When "e2e-user" cancels their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence
 
   # ── Cancel through the UI button (not the BFF) ─────────────────────────────
   Scenario: cancelling through the UI button un-hides the user for real
-    When "alice" navigates to "/self-silence"
-    And "alice" sets the self-silence end time to 45 minutes from now
-    And "alice" submits the self-silence form
-    Then "alice" has an active self-silence
-    When "alice" clicks the "self-silence-cancel" control
-    Then "alice" sees the self-silence cancelled confirmation
-    And "alice" has no active self-silence
-    And "alice" does not see the "self-silence-active" element
+    When "e2e-user" navigates to "/self-silence"
+    And "e2e-user" sets the self-silence end time to 45 minutes from now
+    And "e2e-user" submits the self-silence form
+    Then "e2e-user" has an active self-silence
+    When "e2e-user" clicks the "self-silence-cancel" control
+    Then "e2e-user" sees the self-silence cancelled confirmation
+    And "e2e-user" has no active self-silence
+    And "e2e-user" does not see the "self-silence-active" element
 
   # ── Client-side guard: a past end time never reaches the BFF ───────────────
   Scenario: a past end time is refused client-side and nothing is activated
-    When "alice" navigates to "/self-silence"
-    And "alice" sets the self-silence end time to 30 minutes in the past
-    And "alice" submits the self-silence form
-    Then "alice" sees the self-silence future-time validation error
-    And "alice" sees no self-silence activated confirmation
-    And "alice" has no active self-silence
+    When "e2e-user" navigates to "/self-silence"
+    And "e2e-user" sets the self-silence end time to 30 minutes in the past
+    And "e2e-user" submits the self-silence form
+    Then "e2e-user" sees the self-silence future-time validation error
+    And "e2e-user" sees no self-silence activated confirmation
+    And "e2e-user" has no active self-silence
 
   # ── Subject-only: one user's silence never touches another's ───────────────
   Scenario: one user's self-silence leaves a second user unsilenced and their form usable
-    Given "bob" is logged in in their own context
-    When "bob" attempts to cancel their own self-silence via the BFF
-    Then "bob" has no active self-silence
-    When "alice" navigates to "/self-silence"
-    And "alice" sets the self-silence end time to 60 minutes from now
-    And "alice" submits the self-silence form
-    Then "alice" has an active self-silence
-    And "bob" has no active self-silence
-    When "bob" navigates to "/self-silence"
-    Then "bob" sees the "self-silence-activate" control enabled
-    And "bob" does not see the "self-silence-active" element
-    When "alice" cancels their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    Given "e2e-user-2" is logged in in their own context
+    When "e2e-user-2" attempts to cancel their own self-silence via the BFF
+    Then "e2e-user-2" has no active self-silence
+    When "e2e-user" navigates to "/self-silence"
+    And "e2e-user" sets the self-silence end time to 60 minutes from now
+    And "e2e-user" submits the self-silence form
+    Then "e2e-user" has an active self-silence
+    And "e2e-user-2" has no active self-silence
+    When "e2e-user-2" navigates to "/self-silence"
+    Then "e2e-user-2" sees the "self-silence-activate" control enabled
+    And "e2e-user-2" does not see the "self-silence-active" element
+    When "e2e-user" cancels their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence

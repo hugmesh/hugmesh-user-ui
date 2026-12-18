@@ -42,37 +42,37 @@ Feature: Platform-role DENY floors — the API refuses what the UI gates
 
   # ── Self-block create on a platform-gated platform ─────────────────────────
   Scenario: a user without a platform role cannot create a matrix-platform self-block
-    Given "alice" is logged in in their own context
-    When "alice" attempts to create a "matrix"-platform self-block via the BFF
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" attempts to create a "matrix"-platform self-block via the BFF
     Then the response status is 403
-    And "alice" has no self-block for the attempted target
+    And "e2e-user" has no self-block for the attempted target
 
   Scenario: a user without a platform role cannot create a mastodon-platform self-block
-    Given "alice" is logged in in their own context
-    When "alice" attempts to create a "mastodon"-platform self-block via the BFF
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" attempts to create a "mastodon"-platform self-block via the BFF
     Then the response status is 403
-    And "alice" has no self-block for the attempted target
+    And "e2e-user" has no self-block for the attempted target
 
   # ── recommend-instance-block: DENY and the ALLOW that gives it meaning ─────
   Scenario: a user without a platform role cannot start the moderation chain
-    Given "alice" is logged in in their own context
-    When "alice" attempts to recommend an instance block via the BFF
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" attempts to recommend an instance block via the BFF
     Then the response status is 403
     And no moderation request id was minted
 
   Scenario: a platform-role holder CAN start the moderation chain (the ALLOW contrast)
-    Given "erin" is logged in in their own context
-    When "erin" attempts to recommend an instance block via the BFF
+    Given "e2e-matrix" is logged in in their own context
+    When "e2e-matrix" attempts to recommend an instance block via the BFF
     Then the response status is 200
     And a moderation request id was minted
 
   # ── connected-clients: DENY and the ALLOW that gives it meaning ────────────
   Scenario: a user without an external-client role is refused the connected-clients list
-    Given "alice" is logged in in their own context
-    When "alice" GETs "/bff/user/connected-clients"
+    Given "e2e-user" is logged in in their own context
+    When "e2e-user" GETs "/bff/user/connected-clients"
     Then the response status is 403
 
   Scenario: an external-client role holder CAN read their connected clients (the ALLOW contrast)
-    Given "carol" is logged in in their own context
-    When "carol" GETs "/bff/user/connected-clients"
+    Given "e2e-matrix-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" GETs "/bff/user/connected-clients"
     Then the response status is 200

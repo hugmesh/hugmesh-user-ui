@@ -20,18 +20,18 @@ Feature: Concurrent own-resource management — two users, two owner-scoped list
   So two users managing their resources at the same time never see each other's
 
   Scenario: two users add their own self-block and each sees only their own entry
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" navigates to "/blocks"
-    And "bob" navigates to "/blocks"
-    And "alice" fills "self-block-target" with "@spammer-a:bad.example.org"
-    And "alice" clicks the "self-block-add" control
-    And "bob" fills "self-block-target" with "@spammer-b:other.example.org"
-    And "bob" clicks the "self-block-add" control
-    Then "alice" sees a row for "@spammer-a:bad.example.org"
-    And "bob" sees a row for "@spammer-b:other.example.org"
-    And "alice" does not see a row for "@spammer-b:other.example.org"
-    And "bob" does not see a row for "@spammer-a:bad.example.org"
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" navigates to "/blocks"
+    And "e2e-user-2" navigates to "/blocks"
+    And "e2e-user" fills "self-block-target" with "@spammer-a:bad.example.org"
+    And "e2e-user" clicks the "self-block-add" control
+    And "e2e-user-2" fills "self-block-target" with "@spammer-b:other.example.org"
+    And "e2e-user-2" clicks the "self-block-add" control
+    Then "e2e-user" sees a row for "@spammer-a:bad.example.org"
+    And "e2e-user-2" sees a row for "@spammer-b:other.example.org"
+    And "e2e-user" does not see a row for "@spammer-b:other.example.org"
+    And "e2e-user-2" does not see a row for "@spammer-a:bad.example.org"
 
   # The finished cards multiuser proof: BOTH users REALLY publish (server-issued
   # contentHash captured), each list gains its owner's slug, and NEITHER list
@@ -39,36 +39,36 @@ Feature: Concurrent own-resource management — two users, two owner-scoped list
   # source of truth. (The earlier version only typed a slug into the form and
   # asserted the view rendered, which proved nothing.)
   Scenario: two users publish their own card and each lists only their own slug
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" publishes a card "alice-welcome" with visibility "internal" via the BFF
-    And "bob" publishes a card "bob-notes" with visibility "internal" via the BFF
-    Then the card "alice-welcome" appears in "alice"'s cards list within 15 seconds
-    And the card "bob-notes" appears in "bob"'s cards list within 15 seconds
-    And the card "bob-notes" does not appear in "alice"'s cards list
-    And the card "alice-welcome" does not appear in "bob"'s cards list
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" publishes a card "alice-welcome" with visibility "internal" via the BFF
+    And "e2e-user-2" publishes a card "bob-notes" with visibility "internal" via the BFF
+    Then the card "alice-welcome" appears in "e2e-user"'s cards list within 15 seconds
+    And the card "bob-notes" appears in "e2e-user-2"'s cards list within 15 seconds
+    And the card "bob-notes" does not appear in "e2e-user"'s cards list
+    And the card "alice-welcome" does not appear in "e2e-user-2"'s cards list
 
   # Self-silence INDEPENDENCE (P4): one user hiding themselves changes NOTHING
   # for the other — bob's status stays clear, his activate control stays enabled
   # (no aria-disabled "already hidden" gate), and his view shows no active
   # readback. Alice un-hides at the end (own ALLOW + state cleanup).
   Scenario: one user's self-silence does not affect another user's state or controls
-    Given "alice" is logged in in their own context
-    And "bob" is logged in in their own context
-    When "alice" activates a self-silence ending in 10 minutes via the BFF
-    Then "alice" has an active self-silence
-    And "bob" has no active self-silence
-    When "bob" navigates to "/self-silence"
-    Then "bob" sees the "self-silence-view" view
-    And "bob" sees the "self-silence-activate" control enabled
-    And "bob" does not see the "self-silence-active" element
-    When "alice" cancels their own self-silence via the BFF
-    Then "alice" has no active self-silence
+    Given "e2e-user" is logged in in their own context
+    And "e2e-user-2" is logged in in their own context
+    When "e2e-user" activates a self-silence ending in 10 minutes via the BFF
+    Then "e2e-user" has an active self-silence
+    And "e2e-user-2" has no active self-silence
+    When "e2e-user-2" navigates to "/self-silence"
+    Then "e2e-user-2" sees the "self-silence-view" view
+    And "e2e-user-2" sees the "self-silence-activate" control enabled
+    And "e2e-user-2" does not see the "self-silence-active" element
+    When "e2e-user" cancels their own self-silence via the BFF
+    Then "e2e-user" has no active self-silence
 
   Scenario: two users each read their own connected-apps list via the BFF (owner-scoped 200)
-    Given "carol" is logged in in their own context
-    And "dave" is logged in in their own context
-    When "carol" GETs "/bff/user/connected-clients"
+    Given "e2e-matrix-external-client" is logged in in their own context
+    And "e2e-mastodon-external-client" is logged in in their own context
+    When "e2e-matrix-external-client" GETs "/bff/user/connected-clients"
     Then the response status is 200
-    When "dave" GETs "/bff/user/connected-clients"
+    When "e2e-mastodon-external-client" GETs "/bff/user/connected-clients"
     Then the response status is 200
