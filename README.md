@@ -59,6 +59,19 @@ across every HugMesh remote) exposes two modules under the remote name
 The build emits `dist/user/browser/remoteEntry.json`. The host reads its
 `exposes` entries to lazy-load the routes and the profile modal.
 
+Two checks pin this contract
+([#26](https://github.com/hugmesh/hugmesh-user-ui/issues/26)), and CI runs both:
+
+- `npm run test:federation` (`scripts/federation-contract.test.mjs`) asserts the
+  remote name `user`, the `./routes` and `./profile` exposes and the symbols the
+  host imports from them. After `npm run build` it also asserts that
+  `remoteEntry.json` names the remote and lists both exposes
+  (`REMOTE_ENTRY_REQUIRED=1` makes a missing build fail).
+- `make federation-base-check` (`scripts/check-federation-base.sh`) asserts that
+  `federation-base.js` matches the fleet copy: hugmesh-generator's
+  `templates/archetypes/angular-mfe/federation-base.js.hbs`, rendered with that
+  archetype's `_identity.env`. `--update` copies the fleet version in.
+
 > 🔭 **Platform roadmap.** Today the host's federation map is static. The UI
 > standard's target is **dynamic DB-hosted federation**: remote URLs served from
 > the database and wired through ArgoCD and the gateway's route-access, so this
@@ -537,7 +550,11 @@ instead of in a separate list.
 - 🔭 **Dynamic DB-hosted federation** — DB-served remote URLs wired through
   ArgoCD + the gateway route-access (see [Federation](#federation)). This
   remote's `federation.config.js` / `federation-base.js` are the integration
-  points.
+  points. This repo's part is
+  [#26](https://github.com/hugmesh/hugmesh-user-ui/issues/26): the guard tests that
+  pin the remote name, both exposes and `remoteEntry.json`, and the fleet-copy
+  check on `federation-base.js`, are shipped. The DB-served URL design waits on an
+  operator decision in host-shell / gateway.
 - ✅ **Notifications — SSE stream (shipped here).** `GET /bff/user/notifications/events`
   is on user-bff-api's `main` branch, and this remote consumes it.
   `NotificationsService.startLive()`/`stopLive()` (called from

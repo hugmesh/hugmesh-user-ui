@@ -21,7 +21,7 @@ PENTEST_HARNESS_DIR ?= $(abspath ../hugmesh-generator/tests/pentest)
 DEPCHECK_IMAGE      ?= owasp/dependency-check:latest
 SCA_FAIL_CVSS       ?= 9
 
-.PHONY: pentest pentest-sca pentest-dast
+.PHONY: pentest pentest-sca pentest-dast federation-contract federation-base-check
 
 ## pentest: run the local SCA self-scan + (when $$DAST_TARGET_URL is set) the DAST harness
 pentest: pentest-sca pentest-dast
@@ -65,3 +65,12 @@ pentest-dast:
 		echo "[pentest:dast]   git clone https://github.com/hugmesh/hugmesh-generator /tmp/hugmesh-generator"; \
 		echo "[pentest:dast]   make pentest DAST_TARGET_URL=$(DAST_TARGET_URL) PENTEST_HARNESS_DIR=/tmp/hugmesh-generator/tests/pentest"; \
 	fi
+
+## federation-contract: assert the remote name, both exposes and (after `npm run build`) remoteEntry.json (#26)
+federation-contract:
+	npm run test:federation
+
+## federation-base-check: assert federation-base.js matches the generator's fleet copy (#26)
+##   GENERATOR_DIR=<checkout> to use a local generator; otherwise ../hugmesh-generator or a shallow fetch
+federation-base-check:
+	bash scripts/check-federation-base.sh

@@ -66,3 +66,17 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      # The remote name, both exposes and the built remoteEntry.json are the host's contract (#26).
+      - name: Federation contract
+        run: npm run test:federation
+        env:
+          REMOTE_ENTRY_REQUIRED: '1'
+
+  federation-base:
+    name: federation-base.js matches the fleet copy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test-check-federation-base.sh
+      # Compares against hugmesh-generator's angular-mfe template on main (#26).
+      - run: bash scripts/check-federation-base.sh
