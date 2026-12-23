@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { ProfileComponent } from './profile.component';
+import { ThemeOptionsService } from './theme-options.service';
 import { UserProfile, UserProfileService } from './user-profile.service';
 
 describe('ProfileComponent', () => {
@@ -31,7 +32,11 @@ describe('ProfileComponent', () => {
     profiles.load.and.returnValue(of(loaded));
     await TestBed.configureTestingModule({
       imports: [ProfileComponent],
-      providers: [{ provide: UserProfileService, useValue: profiles }],
+      providers: [
+        { provide: UserProfileService, useValue: profiles },
+        // the embedded theme picker reads its options from the network; give it a quiet answer
+        { provide: ThemeOptionsService, useValue: { load: () => Promise.resolve({ theme: 'dark', forced: false, source: 'platform-default', allowedAll: true, allowed: [] }) } },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(ProfileComponent);
     component = fixture.componentInstance;
