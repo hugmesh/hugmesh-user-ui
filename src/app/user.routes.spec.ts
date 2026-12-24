@@ -50,6 +50,7 @@ describe('USER_ROUTES (exposed ./routes federation contract)', () => {
       'recommend-instance-block',
       'self-silence',
       'connected-apps',
+      'sign-in-methods',
       'sessions',
       'preferences',
       'notifications',
