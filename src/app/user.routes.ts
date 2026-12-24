@@ -6,7 +6,6 @@ import { SelfBlockComponent } from './self-block.component';
 import { RecommendInstanceBlockComponent } from './recommend-instance-block.component';
 import { SelfSilenceComponent } from './self-silence.component';
 import { ConnectedAppsComponent } from './connected-apps.component';
-import { SignInMethodsComponent } from './sign-in-methods.component';
 import { SessionsComponent } from './sessions.component';
 import { PreferencesComponent } from './preferences.component';
 import { NotificationsComponent } from './notifications.component';
@@ -33,7 +32,6 @@ export const USER_ROUTES: Routes = [
   { path: 'recommend-instance-block', component: RecommendInstanceBlockComponent },
   { path: 'self-silence', component: SelfSilenceComponent },
   { path: 'connected-apps', component: ConnectedAppsComponent },
-  { path: 'sign-in-methods', component: SignInMethodsComponent },
   { path: 'sessions', component: SessionsComponent },
   { path: 'preferences', component: PreferencesComponent },
   { path: 'notifications', component: NotificationsComponent },

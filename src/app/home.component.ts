@@ -45,7 +45,6 @@ export class HomeComponent implements OnInit {
     { path: 'blocks', label: 'Blocks', what: 'Accounts you have muted or blocked on Matrix, Mastodon or internally.' },
     { path: 'self-silence', label: 'Hide myself', what: 'Become invisible to others until a time you choose. Not a ban; you come back on your own.' },
     { path: 'recommend-instance-block', label: 'Recommend an instance block', what: 'Flag a problem server for moderators to review.' },
-    { path: 'sign-in-methods', label: 'Sign-in methods', what: 'Turn Google and Discord sign-in on or off. Your password always stays.' },
     { path: 'sessions', label: 'Active sessions', what: 'See where you are signed in and sign other devices out.' },
     { path: 'connected-apps', label: 'Connected apps', what: 'Review and revoke external apps and device sessions (needs an external-client role).' },
   ];
