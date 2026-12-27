@@ -6,20 +6,34 @@ import { firstValueFrom } from 'rxjs';
 export interface SignInMethod {
   provider: 'google' | 'discord';
   linked: boolean;
+  /** False when this is the account's last way to sign in (no password, no other method). Absent means unknown. */
+  canTurnOff?: boolean;
+}
+
+/** The caller's sign-in methods and whether the account has a password. */
+export interface SignInState {
+  methods: SignInMethod[];
+  /** Absent from an older user-bff; treated as unknown, and the server still refuses the last way in. */
+  passwordSet?: boolean;
 }
 
 /**
  * The caller's own Google / Discord sign-in methods (user-bff `LinkedAccountController`) and the first-password
  * calls for an account that was made from a provider sign-in. The password always stays; unlinking only removes
- * the provider. Adding a method is a full-page navigation to {@link startUrl}, never a fetch.
+ * the provider. Turning off the last way to sign in is refused by the server (409) until the account has a password.
+ * Adding a method is a full-page navigation to {@link startUrl}, never a fetch.
  */
 @Injectable({ providedIn: 'root' })
 export class SignInMethodsService {
   private readonly http = inject(HttpClient);
 
-  async list(): Promise<SignInMethod[]> {
-    const r = await firstValueFrom(this.http.get<{ methods?: SignInMethod[] }>('/bff/user/linked-accounts'));
-    return (r.methods ?? []).filter((m) => m.provider === 'google' || m.provider === 'discord');
+  async list(): Promise<SignInState> {
+    const r = await firstValueFrom(
+      this.http.get<{ methods?: SignInMethod[]; passwordSet?: boolean }>('/bff/user/linked-accounts'));
+    return {
+      methods: (r.methods ?? []).filter((m) => m.provider === 'google' || m.provider === 'discord'),
+      passwordSet: r.passwordSet,
+    };
   }
 
   startUrl(provider: string): string {

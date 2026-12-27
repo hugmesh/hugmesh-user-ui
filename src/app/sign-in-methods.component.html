@@ -19,13 +19,23 @@
   </ng-container>
 
   <ng-template #methodsList>
-    <p class="intro">Choose the ways you can sign in. Your password always stays, so you cannot lock yourself out.</p>
+    <p class="intro" *ngIf="passwordSet(); else noPassword">Choose the ways you can sign in. Your password always stays, so you cannot lock yourself out.</p>
+    <ng-template #noPassword>
+      <p class="intro" data-testid="no-password-intro">
+        Choose the ways you can sign in. Your account has no password, so your last way to sign in stays on.
+      </p>
+    </ng-template>
     <ul class="methods">
       <li *ngFor="let m of methods()" [attr.data-testid]="'method-' + m.provider">
         <span class="name">{{ name(m.provider) }}</span>
         <span class="state" [class.on]="m.linked">{{ m.linked ? 'On' : 'Off' }}</span>
-        <button *ngIf="m.linked; else add" type="button" [disabled]="busy()" (click)="turnOff(m)"
-                [attr.data-testid]="'turn-off-' + m.provider">Turn off</button>
+        <ng-container *ngIf="m.linked; else add">
+          <button *ngIf="canTurnOff(m); else lastWayIn" type="button" [disabled]="busy()" (click)="turnOff(m)"
+                  [attr.data-testid]="'turn-off-' + m.provider">Turn off</button>
+          <ng-template #lastWayIn>
+            <span class="last" [attr.data-testid]="'last-way-in-' + m.provider">Your only way to sign in</span>
+          </ng-template>
+        </ng-container>
         <ng-template #add>
           <a class="button" [href]="startUrl(m.provider)" [attr.data-testid]="'turn-on-' + m.provider">Turn on</a>
         </ng-template>

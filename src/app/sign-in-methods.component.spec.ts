@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { SignInMethodsComponent, linkMessage } from './sign-in-methods.component';
 import { SignInMethodsService } from './sign-in-methods.service';
 
@@ -18,7 +19,10 @@ describe('SignInMethodsComponent', () => {
   beforeEach(async () => {
     svc = jasmine.createSpyObj<SignInMethodsService>('SignInMethodsService',
       ['list', 'startUrl', 'unlink', 'passwordRequired', 'setFirstPassword']);
-    svc.list.and.resolveTo([{ provider: 'google', linked: true }, { provider: 'discord', linked: false }]);
+    svc.list.and.resolveTo({
+      methods: [{ provider: 'google', linked: true, canTurnOff: true }, { provider: 'discord', linked: false, canTurnOff: false }],
+      passwordSet: true,
+    });
     svc.startUrl.and.callFake((p: string) => `/bff/user/linked-accounts/${p}/start`);
     svc.unlink.and.resolveTo();
     svc.setFirstPassword.and.resolveTo();
@@ -65,5 +69,45 @@ describe('SignInMethodsComponent', () => {
     expect(linkMessage('taken')).toContain('already linked');
     expect(linkMessage('failed')).toContain('did not work');
     expect(linkMessage(null)).toBe('');
+  });
+
+  it('shows no Turn off for the last way to sign in, and says why', async () => {
+    svc.list.and.resolveTo({
+      methods: [{ provider: 'google', linked: true, canTurnOff: false }, { provider: 'discord', linked: false, canTurnOff: false }],
+      passwordSet: false,
+    });
+    await render();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-testid="turn-off-google"]')).toBeNull();
+    expect(el.querySelector('[data-testid="last-way-in-google"]')?.textContent).toContain('only way to sign in');
+    expect(el.querySelector('[data-testid="no-password-intro"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="turn-on-discord"]')).toBeTruthy();
+  });
+
+  it('an older server that says nothing about canTurnOff still offers Turn off', async () => {
+    svc.list.and.resolveTo({ methods: [{ provider: 'google', linked: true }] });
+    await render();
+    expect(fixture.nativeElement.querySelector('[data-testid="turn-off-google"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('[data-testid="no-password-intro"]')).toBeNull();
+  });
+
+  it('a 409 from the server says it is the only way to sign in, and reloads the list', async () => {
+    await render();
+    svc.unlink.and.rejectWith(new HttpErrorResponse({ status: 409 }));
+    await fixture.componentInstance.turnOff({ provider: 'google', linked: true, canTurnOff: true });
+    expect(fixture.componentInstance.status()).toContain('only way to sign in');
+    expect(fixture.componentInstance.statusIsError()).toBeTrue();
+    expect(svc.list).toHaveBeenCalledTimes(2);
+  });
+
+  it('any other failure says to try again', async () => {
+    await render();
+    svc.unlink.and.rejectWith(new HttpErrorResponse({ status: 502 }));
+    await fixture.componentInstance.turnOff({ provider: 'google', linked: true, canTurnOff: true });
+    expect(fixture.componentInstance.status()).toContain('Please try again');
+  });
+
+  it('explains an unavailable provider', () => {
+    expect(linkMessage('unavailable')).toContain('not offered');
   });
 });
