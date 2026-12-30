@@ -1,5 +1,4 @@
 import { ThemePickerComponent } from './theme-picker.component';
-import { CardThemePickerComponent } from './card-theme-picker.component';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -50,7 +49,7 @@ export type SectionTone = 'info' | 'warning' | 'error';
 @Component({
   selector: 'hug-user-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProfileAvatarComponent, ThemePickerComponent, CardThemePickerComponent],
+  imports: [CommonModule, FormsModule, ProfileAvatarComponent, ThemePickerComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })
