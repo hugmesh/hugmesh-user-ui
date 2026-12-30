@@ -7,6 +7,8 @@ import { CardsService, UserModuleCard } from './cards.service';
 import { CardEditorComponent } from './card-editor.component';
 import { emptySection, encodeDocument, decodeDocument } from './card-sections';
 import { OwncastService, MyStreamStatus } from './owncast.service';
+import { CardPageService } from './card-page.service';
+import { buildCardPage } from './card-sanitize';
 
 /**
  * Cards manager: list / create / update the caller's OWN federation bundle
@@ -30,9 +32,12 @@ import { OwncastService, MyStreamStatus } from './owncast.service';
 export class CardsComponent implements OnInit {
   private readonly cardsService = inject(CardsService);
   private readonly owncastService = inject(OwncastService);
+  private readonly cardPage = inject(CardPageService);
   private readonly editor = viewChild(CardEditorComponent);
 
   readonly cards = signal<UserModuleCard[]>([]);
+  /** The card shown at the member's own address; null means their profile card. */
+  readonly shownSlug = signal<string | null>(null);
 
   // Card metadata (the body now comes from the WYSIWYG editor).
   slug = '';
@@ -68,6 +73,35 @@ export class CardsComponent implements OnInit {
       this.cards.set(await firstValueFrom(this.cardsService.listMine()));
     } catch {
       this.setStatusError('Could not load your cards.');
+    }
+    try {
+      this.shownSlug.set((await firstValueFrom(this.cardPage.current())).slug ?? null);
+    } catch {
+      this.shownSlug.set(null);
+    }
+  }
+
+  /** Show one of my published cards at my own address, rendered here through the safe pipeline. */
+  async showAtAddress(card: UserModuleCard): Promise<void> {
+    this.setStatus(`Putting "${card.slug}" at your address…`);
+    try {
+      const doc = decodeDocument((await firstValueFrom(this.cardsService.readBody(card.slug))) ?? '');
+      await firstValueFrom(this.cardPage.choose(card.slug, buildCardPage(doc.sections, doc.css)));
+      this.shownSlug.set(card.slug);
+      this.setStatus(`Your address now shows "${card.slug}".`);
+    } catch {
+      this.setStatusError(`Could not put "${card.slug}" at your address. Please try again.`);
+    }
+  }
+
+  /** Go back to showing my profile card at my own address. */
+  async showProfileCard(): Promise<void> {
+    try {
+      await firstValueFrom(this.cardPage.clear());
+      this.shownSlug.set(null);
+      this.setStatus('Your address shows your profile card.');
+    } catch {
+      this.setStatusError('Could not change what your address shows. Please try again.');
     }
   }
 
@@ -138,6 +172,10 @@ export class CardsComponent implements OnInit {
         }),
       );
       this.cards.set(await firstValueFrom(this.cardsService.listMine()));
+      if (this.shownSlug() === this.slug.trim()) {
+        // The card at my address was just republished: keep the address current.
+        await firstValueFrom(this.cardPage.choose(this.slug.trim(), buildCardPage(doc.sections, doc.css)));
+      }
       this.setStatus(`Card "${this.slug.trim()}" published.`);
       this.slug = '';
       this.entryFile = '';
@@ -187,6 +225,10 @@ export class CardsComponent implements OnInit {
     this.setStatus(`Deleting "${card.slug}"…`);
     try {
       await firstValueFrom(this.cardsService.delete(card.slug));
+      if (this.shownSlug() === card.slug) {
+        await firstValueFrom(this.cardPage.clear());
+        this.shownSlug.set(null);
+      }
       this.cards.set(await firstValueFrom(this.cardsService.listMine()));
       if (this.slug === card.slug) {
         this.slug = '';

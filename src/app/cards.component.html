@@ -126,6 +126,14 @@
             (click)="edit(c)"
           >edit</button>
           <button
+            *ngIf="shownSlug() !== c.slug"
+            type="button"
+            [attr.data-show]="c.slug"
+            [attr.aria-label]="'Show card ' + c.slug + ' at my address'"
+            (click)="showAtAddress(c)"
+          >show at my address</button>
+          <span *ngIf="shownSlug() === c.slug" class="shown" [attr.data-shown]="c.slug">at my address</span>
+          <button
             type="button"
             [attr.data-delete]="c.slug"
             [attr.aria-label]="'Delete card ' + c.slug"
@@ -135,4 +143,11 @@
       </tr>
     </tbody>
   </table>
+  <p class="field-help" data-testid="address-note">
+    Your own address shows
+    <strong>{{ shownSlug() ? 'the card "' + shownSlug() + '"' : 'your profile card' }}</strong>.
+    <button *ngIf="shownSlug()" type="button" data-testid="show-profile-card" (click)="showProfileCard()">
+      Show my profile card instead
+    </button>
+  </p>
 </section>
