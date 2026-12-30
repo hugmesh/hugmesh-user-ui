@@ -394,23 +394,6 @@ export function buildCardPreview(sections: CardSection[], userCss: string): stri
 }
 
 /**
- * The card as a page fragment for a member's own address: one `<style>` (reset, provided-tag styling, the
- * KaTeX styling only when the card has maths, and the scoped user CSS) and the `.card-root` markup. No
- * `<script>`, `<meta>` or `<link>`: the server screens for those and serves the page without script.
- */
-export function buildCardPage(sections: CardSection[], userCss: string): string {
-  const body = (sections ?? []).map(renderSection).join('\n');
-  const katex = body.includes('katex') ? scopedKatexCss() : '';
-  const css = scopeCss(userCss, '.card-root');
-  return `<style>
-  .card-root { padding: 0; }
-${PROVIDED_TAG_CSS}
-${katex}
-${css}
-</style><div class="card-root">${body}</div>`;
-}
-
-/**
  * Baseline styling for the lowered provided-tag markup (callouts, columns,
  * badges, dividers, section alignment). Inlined into the preview document so the
  * sanctioned tags render meaningfully without the author writing any CSS. It is
