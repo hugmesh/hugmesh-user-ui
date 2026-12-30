@@ -1,0 +1,16 @@
+<section class="hug-card-theme-picker" data-testid="card-theme-picker" aria-labelledby="card-theme-heading">
+  <h3 id="card-theme-heading">Card page theme</h3>
+  <p class="field-help" id="card-theme-help">
+    The colours people see on your card page. Left on the first choice, it follows your own theme.
+  </p>
+  <label for="card-theme-select">Card theme</label>
+  <select id="card-theme-select" data-testid="card-theme-select" aria-describedby="card-theme-help"
+          [disabled]="busy() || !loaded()" [value]="selected()" (change)="choose($any($event.target).value)">
+    <option value="">Same as my theme</option>
+    <optgroup *ngFor="let g of groups()" [label]="g.label">
+      <option *ngFor="let t of g.themes" [value]="t.id" [selected]="t.id === selected()">{{ t.label }}</option>
+    </optgroup>
+  </select>
+  <p *ngIf="message()" class="field-help" [class.field-error]="messageIsError()"
+     [attr.role]="messageIsError() ? 'alert' : 'status'" data-testid="card-theme-message">{{ message() }}</p>
+</section>
