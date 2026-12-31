@@ -46,6 +46,7 @@ describe('USER_ROUTES (exposed ./routes federation contract)', () => {
       '',
       'profile',
       'cards',
+      'characters',
       'blocks',
       'recommend-instance-block',
       'self-silence',
