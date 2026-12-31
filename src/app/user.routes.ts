@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './home.component';
 import { ProfileComponent } from './profile.component';
 import { CardsComponent } from './cards.component';
-import { CharactersComponent } from './characters.component';
 import { SelfBlockComponent } from './self-block.component';
 import { RecommendInstanceBlockComponent } from './recommend-instance-block.component';
 import { SelfSilenceComponent } from './self-silence.component';
@@ -30,7 +29,6 @@ export const USER_ROUTES: Routes = [
   { path: '', component: HomeComponent },
   { path: 'profile', component: ProfileComponent },
   { path: 'cards', component: CardsComponent },
-  { path: 'characters', component: CharactersComponent },
   { path: 'blocks', component: SelfBlockComponent },
   { path: 'recommend-instance-block', component: RecommendInstanceBlockComponent },
   { path: 'self-silence', component: SelfSilenceComponent },
