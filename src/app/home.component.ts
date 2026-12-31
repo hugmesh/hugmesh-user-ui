@@ -38,6 +38,7 @@ export class HomeComponent implements OnInit {
   readonly sections: readonly { path: string; label: string; what: string }[] = [
     { path: 'assistant', label: 'Assistant', what: "Ask this mesh's own AI model a question." },
     { path: 'profile', label: 'Profile', what: 'Display name, screen-reader name, pronouns, timezone and visibility.' },
+    { path: 'characters', label: 'Characters and stickers', what: 'Your 2D and 3D characters and all your stickers, in one place.' },
     { path: 'notifications', label: 'Notifications', what: 'Your in-app inbox.' },
     { path: 'notification-preferences', label: 'Notification preferences', what: 'Choose which kinds of notification you receive.' },
     { path: 'preferences', label: 'Preferences', what: 'Your saved settings, kept across devices.' },
