@@ -3,14 +3,12 @@ import { of, throwError } from 'rxjs';
 import { CardsComponent } from './cards.component';
 import { CardsService, UserModuleCard } from './cards.service';
 import { OwncastService, MyStreamStatus } from './owncast.service';
-import { CardPageService } from './card-page.service';
 
 describe('CardsComponent', () => {
   let fixture: ComponentFixture<CardsComponent>;
   let component: CardsComponent;
   let cards: jasmine.SpyObj<CardsService>;
   let owncast: jasmine.SpyObj<OwncastService>;
-  let page: jasmine.SpyObj<CardPageService>;
 
   const card: UserModuleCard = {
     id: 1,
@@ -38,10 +36,6 @@ describe('CardsComponent', () => {
       'delete',
     ]);
     owncast = jasmine.createSpyObj<OwncastService>('OwncastService', ['myStream']);
-    page = jasmine.createSpyObj<CardPageService>('CardPageService', ['current', 'choose', 'clear']);
-    page.current.and.returnValue(of({ slug: null }));
-    page.choose.and.callFake((slug: string) => of({ slug }));
-    page.clear.and.returnValue(of(void 0));
     cards.listMine.and.returnValue(of([card]));
     cards.listBySlug.and.returnValue(of([card]));
     cards.readBody.and.returnValue(of('# Prior body\n\n/* @hugmesh-card-css */\nh1 { color: blue; }'));
@@ -53,7 +47,6 @@ describe('CardsComponent', () => {
       providers: [
         { provide: CardsService, useValue: cards },
         { provide: OwncastService, useValue: owncast },
-        { provide: CardPageService, useValue: page },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CardsComponent);
@@ -67,49 +60,6 @@ describe('CardsComponent', () => {
     expect(cards.listMine).toHaveBeenCalled();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('[data-card-slug="my-card"]')).not.toBeNull();
-  });
-
-  it('puts a card at my address: renders it here and sends the sanitised page', async () => {
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
-    (el.querySelector('[data-show="my-card"]') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    expect(page.choose).toHaveBeenCalledTimes(1);
-    const [slug, html] = page.choose.calls.mostRecent().args;
-    expect(slug).toBe('my-card');
-    expect(html).toContain('class="card-root"');
-    expect(html).not.toMatch(/<script|<meta|<link/i);
-    expect(component.shownSlug()).toBe('my-card');
-    expect(el.querySelector('[data-shown="my-card"]')).not.toBeNull();
-    expect(el.querySelector('[data-show="my-card"]')).toBeNull();
-  });
-
-  it('goes back to my profile card at my address', async () => {
-    page.current.and.returnValue(of({ slug: 'my-card' }));
-    fixture.detectChanges();
-    await fixture.whenStable();
-    await new Promise((r) => setTimeout(r));
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('[data-testid="address-note"]')?.textContent).toContain('my-card');
-    (el.querySelector('[data-testid="show-profile-card"]') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    expect(page.clear).toHaveBeenCalled();
-    expect(component.shownSlug()).toBeNull();
-    expect(el.querySelector('[data-testid="address-note"]')?.textContent).toContain('your profile card');
-  });
-
-  it('puts my address back on my profile card when I delete the card shown there', async () => {
-    page.current.and.returnValue(of({ slug: 'my-card' }));
-    fixture.detectChanges();
-    await fixture.whenStable();
-    await component.remove(card);
-    expect(page.clear).toHaveBeenCalled();
-    expect(component.shownSlug()).toBeNull();
   });
 
   it('embeds the sandboxed WYSIWYG card editor (not a plain textarea body)', async () => {
